@@ -9,7 +9,7 @@ export interface Item {
   slot: Slot;
   name: Pair;
   price: number; // 0 = free
-  quest?: string; // unlocked by this Lisa quest id, or 'special' (⭐ challenge) / 'streak' (7-day 🔥 streak) / 'dodi' (Mas Dodi's balloon)
+  quest?: string; // unlocked by this Lisa quest id, or 'special' (⭐ challenge) / 'streak' (7-day 🔥 streak) / 'dodi' (Mas Dodi's balloon) / 'hansip' (Pak Hansip's torch)
   album?: string; // unlocked by this album badge id
   color?: number;
   color2?: number;
@@ -53,6 +53,7 @@ export const ITEMS: Item[] = [
   { id: 'headset', slot: 'head', name: P('Headset DJ', 'DJ headphones'), price: 0, quest: 'special' },
   { id: 'topiNelayan', slot: 'head', name: P('Topi nelayan', 'Fisher hat'), price: 0, album: 'allFish' },
   { id: 'topiKardus', slot: 'head', name: P('Topi kardus', 'Box hat'), price: 0, album: 'kardus3' },
+  { id: 'senterKepala', slot: 'head', name: P('Senter kepala', 'Head lamp'), price: 0, quest: 'hansip' },
   // Face
   { id: 'none', slot: 'face', name: P('Tanpa kacamata', 'No glasses'), price: 0 },
   { id: 'bulat', slot: 'face', name: P('Kacamata kotak', 'Square glasses'), price: 20 },

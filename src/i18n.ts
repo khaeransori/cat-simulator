@@ -138,6 +138,16 @@ const T: Record<string, Pair> = {
   balloonBack: { id: 'Balonnya terbang balik ke tempat tadi', en: 'The balloon floated back where it was' },
   balloonItem: { id: 'Balon di punggung', en: 'Back balloon' },
   dodiLock: { id: 'Hadiah dari Mas Dodi', en: "Dodi's reward" },
+  // Ronda Malam & Nasi Goreng
+  a_hit: { id: 'Pukul', en: 'Bang' },
+  a_beg: { id: 'Minta', en: 'Beg' },
+  senterGot: { id: 'Dapat senter! Bawa ke Pak Hansip', en: 'Got the torch! Bring it to the night guard' },
+  senterBack: { id: 'Senternya kutaruh lagi di tempat tadi', en: 'The torch is back where it was' },
+  senterItem: { id: 'Senter kepala', en: 'Head lamp' },
+  hansipLock: { id: 'Hadiah dari Pak Hansip', en: "The night guard's reward" },
+  beamCaught: { id: 'Ketahuan senter Pak Hansip! Ngumpet di gelap, ya.', en: "Caught in the guard's torch! Stay in the dark." },
+  ninjaToast: { id: 'Ninja! Mengendap di belakang Pak Hansip ({n}/3)', en: 'Ninja! Sneaked up behind the guard ({n}/3)' },
+  telurGot: { id: 'Dapat telur dadar! Nyam!', en: 'Got some omelette! Yum!' },
 
   // Sofa confirm
   sofaConfirm: { id: 'Pura-pura tidur sekarang? Hari ini akan selesai.', en: 'Fake-sleep now? The day will end.' },
@@ -298,6 +308,7 @@ const T: Record<string, Pair> = {
   ar_sungai: { id: 'Sungai', en: 'River' },
   // traffic & road works
   ar_proyek: { id: 'Proyek Jalan', en: 'Road Works' },
+  ar_ronda: { id: 'Pos Ronda', en: 'Guard Hut' },
   a_ride: { id: 'Naik', en: 'Ride' },
   rideHint: { id: 'Psst... lompat ke atas mobil yang berhenti, lalu numpang jalan-jalan!', en: 'Psst... jump onto a stopped car and hitch a ride!' },
   gateNo: { id: 'Di luar gerbang jalan raya. Kucing main di dalam kompleks saja, ya!', en: "That's the big road outside. Cats play inside the neighborhood!" },

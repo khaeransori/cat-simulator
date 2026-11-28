@@ -1,5 +1,14 @@
 # Update mingguan Cat Simulator
 
+## Minggu 2026-11-28 (tambahan 2): Ronda Malam & Nasi Goreng 🌙🔦🍳
+
+- **Tempat baru: Pos Ronda** di rumput sebelah barat taman (dekat trotoar). Ada bale bambu, papan POS RONDA / SISKAMLING, kentongan yang digantung, termos kopi merah, gelas, dan TV kecil yang nyala kedip-kedip kalau malam.
+- **NPC baru: Pak Hansip** (malam saja). Seragam hijau tua, topi pet, sarung kotak-kotak di bahu, bawa senter. Dia keliling dari pos ronda, lewat trotoar depan taman, nyeberang, lalu jalan sampai depan rumah dan balik lagi. Sorot senternya kelihatan di tanah. Kalau kucing kena sorotan senter, dia menegur ("Hayo! Kucing siapa ini?"), tapi tidak mengejar. Kucing yang ngumpet di kardus tidak kelihatan.
+- **Misi "Senter Jatuh":** tiap malam senter kecil Pak Hansip jatuh di suatu tempat (di rumput sebelah pos, di trotoar depan taman, atau di belakang pos), kedip-kedip. Ngobrol dengan Pak Hansip, cari senternya, **Ambil**, lalu **Kasih**. Pertama kali dapat **Senter kepala** 🔦 (slot Kepala, beneran menerangi tanah kalau malam) + 15 koin; berikutnya +5 koin.
+- **Ninja:** mengendap sampai tepat di belakang Pak Hansip tanpa kena senter. 3 malam berbeda = stiker **Ninja Malam** 🥷 (+25 koin).
+- **NPC baru: Pak Darto, tukang nasi goreng keliling** (malam saja). Kemeja putih, celemek hijau, peci, mendorong gerobak NASI GORENG sambil "tek-tek-tek". Dia mangkal dan masak di depan warung (api wajannya nyala), lalu lanjut ke pojok taman. Kalau dia lagi masak, dekati dan tekan **Minta**: dapat sepotong telur dadar (sekali semalam). 3 malam = stiker **Pelanggan Setia** 🍳 (+20 koin).
+- **3 kenakalan baru (area Pos Ronda):** Pukul kentongan (TONG TONG TONG!), Tidur di pos ronda, Curi kerupuk nasi goreng (dari toples di gerobak Pak Darto, malam saja).
+
 ## Minggu 2026-11-28 (tambahan): Pesta & Paket 📦🎉
 
 - **NPC baru: Mas Bayu, kurir paket.** Kaos merah lengan panjang, celana panjang, topi merah, sepatu putih. Dia masuk lewat trotoar jalan kompleks sambil memeluk kardus paket, belok ke halaman rumah, menaruh paketnya di teras ("Paket! Ting tong!"), lalu lanjut ke pagar Bu Siti. Siang saja: malam libur, hujan pakai payung merah.

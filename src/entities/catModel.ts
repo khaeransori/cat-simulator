@@ -319,6 +319,16 @@ export class CatModel {
         h.add(B(0.1, 0.03, 0.26, c, 0, 0.18, 0));
         break;
       }
+      case 'senterKepala': {
+        // elastic head band with a little yellow lamp at the front (Pak Hansip's reward; lights the ground at night)
+        const band = lam(0x263238);
+        h.add(B(0.44, 0.05, 0.05, band, 0, 0.01, 0.17));
+        h.add(B(0.05, 0.05, 0.36, band, 0.2, 0.01, 0));
+        h.add(B(0.05, 0.05, 0.36, band, -0.2, 0.01, 0));
+        h.add(B(0.13, 0.1, 0.09, lam(0xfbc02d), 0, 0.04, 0.2));
+        h.add(B(0.09, 0.07, 0.02, new THREE.MeshBasicMaterial({ color: 0xfff6c8 }), 0, 0.04, 0.25));
+        break;
+      }
       case 'topiKardus': {
         // a little cardboard box worn as a hat, flaps up, tape on top (sticker Raja Kardus)
         const c = lam(0xc9955a), ct = lam(0xdcae72);

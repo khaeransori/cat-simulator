@@ -61,6 +61,10 @@ export interface SaveData {
   balon: { met: boolean; got: boolean; n: number };
   /** Mas Bayu the courier: met him, days hidden in a cardboard box (sticker Raja Kardus at 3) */
   kurir: { met: boolean; hid: number };
+  /** Pak Hansip (night patrol): met, got the head lamp, torches returned, ninja nights (sticker at 3) */
+  ronda: { met: boolean; got: boolean; n: number; ninja: number };
+  /** Pak Darto the fried-rice seller: met, nights he gave the cat some omelette (sticker at 3) */
+  nasgor: { met: boolean; n: number };
 }
 
 export interface GiverState {
@@ -104,6 +108,8 @@ export function defaultSave(): SaveData {
     works: { start: 0, rolled: 0, prints: [] },
     balon: { met: false, got: false, n: 0 },
     kurir: { met: false, hid: 0 },
+    ronda: { met: false, got: false, n: 0, ninja: 0 },
+    nasgor: { met: false, n: 0 },
   };
 }
 

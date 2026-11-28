@@ -10,7 +10,7 @@ const P = (id: string, en: string): Pair => ({ id, en });
 
 export interface MDef {
   id: string;
-  area: 'rumah' | 'taman' | 'jalan' | 'pasar' | 'atap' | 'sekolah' | 'warung' | 'sungai' | 'proyek';
+  area: 'rumah' | 'taman' | 'jalan' | 'pasar' | 'atap' | 'sekolah' | 'warung' | 'sungai' | 'proyek' | 'ronda';
   icon: string;
   name: Pair;
   noise: number;
@@ -58,11 +58,15 @@ export const MISCHIEF: MDef[] = [
   { id: 'bebek', area: 'sungai', icon: '🦆', name: P('Ganggu bebek', 'Bother the ducks'), noise: 6 },
   { id: 'cebur', area: 'sungai', icon: '💦', name: P('Cebur-ceburan di batu', 'Splash on the stepping stones'), noise: 3 },
   { id: 'numpang', area: 'jalan', icon: '🚗', name: P('Numpang mobil lewat', 'Hitch a ride on a car'), noise: 0 },
+  // Pos Ronda (game/ronda.ts) + Pak Darto's nasi goreng cart (game/nasgor.ts, nights only => rare)
+  { id: 'kentongan', area: 'ronda', icon: '🥁', name: P('Pukul kentongan', 'Bang the kentongan'), noise: 16 },
+  { id: 'tidur_ronda', area: 'ronda', icon: '💤', name: P('Tidur di pos ronda', 'Nap in the guard hut'), noise: 0 },
+  { id: 'kerupuk_nasgor', area: 'ronda', icon: '🍘', name: P('Curi kerupuk nasi goreng', "Steal the fried-rice man's cracker"), noise: 0, rare: true },
   { id: 'ekskavator', area: 'proyek', icon: '🚜', name: P('Naik sendok ekskavator', 'Ride the excavator bucket'), noise: 0, rare: true },
   { id: 'cap_kaki', area: 'proyek', icon: '🐾', name: P('Cap kaki di aspal baru', 'Paw prints in fresh asphalt'), noise: 0, rare: true },
 ];
 export const MBY: Record<string, MDef> = Object.fromEntries(MISCHIEF.map((m) => [m.id, m]));
-export const AREAS = ['rumah', 'taman', 'jalan', 'pasar', 'atap', 'sekolah', 'warung', 'sungai', 'proyek'] as const;
+export const AREAS = ['rumah', 'taman', 'jalan', 'pasar', 'atap', 'sekolah', 'warung', 'sungai', 'ronda', 'proyek'] as const;
 export const AREA_KEY: Record<string, string> = Object.fromEntries(AREAS.map((a) => [a, 'ar_' + a]));
 
 export function addCoins(n: number) {
@@ -319,6 +323,17 @@ export function dropCarried(silent = false) {
     ctx.kids.droppedBall(p);
     return;
   }
+  if (c.id === 'senter') {
+    // Pak Hansip's spare torch goes back where it was lying
+    if (silent) ctx.ronda?.home();
+    else ctx.ronda?.dropped();
+    return;
+  }
+  if (c.id === 'telur') {
+    c.obj.visible = false;
+    c.obj.parent?.remove(c.obj);
+    return;
+  }
   if (c.id === 'balon') {
     // Mas Dodi's runaway balloon floats back to where it was stuck
     if (silent) ctx.balloons?.home();
@@ -351,6 +366,7 @@ function eatCarried() {
     c.obj.parent?.remove(c.obj);
     ctx.fx.hearts(cat.body.x, cat.body.y + 0.8, cat.body.z, 4);
     sfx.purr();
+    if (c.id === 'kerupuk_nasgor') ctx.nasgor?.refill();
     // eaten market fish: stall gets a new one
     if (c.id === 'ikan_pasar') {
       const pr = ctx.world.props.ikan_pasar;
@@ -812,7 +828,7 @@ export function setupMischief() {
 export function carryAction(): 'eat' | 'drop' {
   const c = ctx.cat.carrying;
   if (!c) return 'drop';
-  if (c.id === 'ikan_dapur' || c.id === 'ikan_asin' || c.id === 'kerupuk') return 'eat';
+  if (c.id === 'ikan_dapur' || c.id === 'ikan_asin' || c.id === 'kerupuk' || c.id === 'kerupuk_nasgor' || c.id === 'telur') return 'eat';
   if (c.id === 'ikan_pasar') return ctx.quests.wantsMarketFish() ? 'drop' : 'eat';
   return 'drop';
 }
