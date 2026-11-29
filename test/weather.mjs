@@ -168,8 +168,12 @@ await h.ev(() => {
 });
 // random roll distribution (after the first sunny days)
 const dist = await h.ev(() => {
+  // today's daily challenges are date-seeded: a hug/ball one keeps days sunny on purpose, so park them
+  const s = window.__cat.save, keep = s.daily?.list;
+  if (s.daily) s.daily.list = [];
   const n = { cerah: 0, hujan: 0, malam: 0 };
   for (let i = 0; i < 2000; i++) n[window.__cat.rollWeather(10)]++;
+  if (s.daily) s.daily.list = keep;
   return n;
 });
 check('random roll ~65/20/15', dist.cerah > 1100 && dist.hujan > 250 && dist.malam > 180, JSON.stringify(dist));

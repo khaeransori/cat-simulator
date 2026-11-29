@@ -129,13 +129,13 @@ export class Ronda {
   constructor() {
     const pts = ctx.world.pts;
     pts.posRonda = V(-42.6, 0, 5.4);
-    pts.hansip = V(-43.6, 0, 5.8);
+    pts.hansip = V(-45.3, 0, 6.2); // west of the hut, clear of the front steps
     this.buildPos();
 
     // dark green Linmas uniform, long sleeves + long trousers, cap, boots, moustache
     const h = new Human('hansip', { skin: 0xa86f45, top: 'seragam', topC: 0x3f5a2c, long: true, bottom: 'celana', botC: 0x2f3d22, head: 'topiPet', headC: 0x34502a, shoes: 0x111111, boots: true, mustache: true }, 'adult', pts.hansip, { x0: -47, z0: -6, x1: 9, z1: 12 }, 0.85);
     // pos → park sidewalk → across the street at x -20 → home-side sidewalk to x 6 → back
-    h.path = [V(-43.6, 0, 5.8), V(-43.6, 0, 4.3), V(-20, 0, 4.3), V(-20, 0, -4.3), V(6, 0, -4.3), V(-20, 0, -4.3), V(-20, 0, 4.3), V(-43.6, 0, 4.3)];
+    h.path = [V(-45.3, 0, 6.2), V(-45.3, 0, 4.3), V(-20, 0, 4.3), V(-20, 0, -4.3), V(6, 0, -4.3), V(-20, 0, -4.3), V(-20, 0, 4.3), V(-45.3, 0, 4.3)];
     h.speed = 1.15;
     h.idleLines = LINES.idle;
     h.owns = [];
@@ -259,9 +259,16 @@ export class Ronda {
     const { x0, x1, z0, z1, bale } = POS;
     const wood = 0x8a5a36, woodL = 0xb88a5a, woodD = 0x6d4528;
     // bale (bamboo-slat platform on short legs)
-    S.mm(x0, 0, z0, x1, bale - 0.06, z1, woodD, { jitter: 0.02 });
+    S.mm(x0, 0, z0, x1, bale - 0.06, z1, woodD, { collide: false, jitter: 0.02 });
     for (let x = x0 + 0.02; x < x1 - 0.05; x += 0.24) S.mm(x, bale - 0.06, z0, x + 0.2, bale, z1, woodL, { collide: false, jitter: 0.01 });
-    S.mm(x0, bale - 0.06, z0, x1, bale, z1, 0, { visible: false, cam: false });
+    // ONE collider for the whole bale: a split collider made step-up order-dependent (ceilAt saw the top slab as a ceiling)
+    S.mm(x0, 0, z0, x1, bale, z1, 0, { visible: false, cam: false });
+    // a wooden step in front (the bale is 0.5 m high, the cat steps up only ~0.26 m): walk straight in
+    // two low steps (0.17 + 0.17 + 0.16 rises, all under the cat's step height)
+    S.mm(-43.2, 0, z0 - 0.8, -41.6, 0.17, z0, woodD, { jitter: 0.01 });
+    S.mm(-43.2, 0.13, z0 - 0.8, -41.6, 0.17, z0 - 0.4, woodL, { collide: false, jitter: 0.01 });
+    S.mm(-43.2, 0.17, z0 - 0.4, -41.6, 0.34, z0, woodD, { jitter: 0.01 });
+    S.mm(-43.2, 0.3, z0 - 0.4, -41.6, 0.34, z0, woodL, { collide: false, jitter: 0.01 });
     // posts
     for (const x of [x0 + 0.07, x1 - 0.07]) for (const z of [z0 + 0.07, z1 - 0.07]) S.box(x, 0, z, 0.14, 2.3, 0.14, wood, { cam: false });
     // back half wall + side rails

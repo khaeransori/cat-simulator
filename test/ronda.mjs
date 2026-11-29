@@ -147,6 +147,19 @@ await h.wait(800);
 await h.shot('ronda-headlamp');
 
 // ---- Pos Ronda mischief ----
+await h.ev(() => { const C = window.__cat, d = C.npcs.find((n) => n.name === 'hansip'); d.reset(); });
+// the cat walks onto the bale over the front step (no jump needed)
+await h.ev(() => { const C = window.__cat, b = C.cat.body; C.cat.setState('free'); b.x = -42.4; b.z = 4.3; b.y = 0.2; b.vx = b.vz = 0; C.cat.yaw = 0; C.camRig.yaw = 0; });
+await h.wait(300);
+await h.page.keyboard.down('KeyW'); await h.wait(2200); await h.page.keyboard.up('KeyW');
+const wb = await h.ev(() => { const b = window.__cat.cat.body; return [+b.y.toFixed(2), +b.z.toFixed(2)]; });
+check('cat walks up the step onto the bale (no jump)', wb[0] > 0.45 && wb[1] > 6.6, JSON.stringify(wb));
+// and walks off the open side end (from the middle of the bale)
+await h.ev(() => { const C = window.__cat, b = C.cat.body; b.x = -42.6; b.z = 7.5; b.y = 0.5; b.vx = b.vz = 0; C.cat.yaw = -Math.PI / 2; C.camRig.yaw = -Math.PI / 2; });
+await h.wait(200);
+await h.page.keyboard.down('KeyW'); await h.wait(2200); await h.page.keyboard.up('KeyW');
+const ws = await h.ev(() => { const b = window.__cat.cat.body; return [+b.x.toFixed(2), +b.y.toFixed(2)]; });
+check('cat walks off the bale through the open side', ws[0] < -44.6 && ws[1] < 0.1, JSON.stringify(ws));
 const k0 = await h.tp(-41.15, 0, 5.75, 0, 500);
 check('kentongan offered', k0 === 'kentongan', String(k0));
 await h.key('KeyE', 200);
