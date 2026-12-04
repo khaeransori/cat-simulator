@@ -1118,6 +1118,7 @@ export class UI {
     lbl('🏫 ' + tr('ar_sekolah'), -71, 16);
     lbl('🏪 ' + tr('ar_warung'), -56, -15.5);
     lbl('🌊 ' + tr('ar_sungai'), 26, 46.2);
+    lbl('🛖 ' + tr('ar_ronda'), -41, 12.6);
     g.font = '38px system-ui, sans-serif';
     const icon = (t: string, x: number, z: number) => g.fillText(t, X(x), Z(z) + 15);
     icon('🛋️', ctx.world.pts.sofa.x, ctx.world.pts.sofa.z);

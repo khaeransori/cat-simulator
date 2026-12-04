@@ -7,7 +7,7 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { B, ATLAS_TEX, MAT, SIGN_MAT, seedRng, rnd, rr, tree, bush, fence, roster, acUnit, parabola, shade, type HCol, type HWin } from './builder';
-import { makeSigns, tipe36, tipe45, minimalis, ruko, rumahLama, terbengkalai, mewah, musholla, posRonda, lahanKosong } from './houses';
+import { makeSigns, tipe36, tipe45, minimalis, ruko, rumahLama, terbengkalai, mewah, musholla, lahanKosong } from './houses';
 
 export type LotFn = (b: B) => void;
 export interface Lot { name: string; w: number; fn: LotFn }
@@ -207,9 +207,10 @@ export function buildHouses(): HousesOut {
   ];
   // local x runs towards world -z when ry = +PI/2, so start each row at its north end
   const rowZ = (b: B, z0: number, row: Lot[]) => { let z = z0; for (const L of row) { placeLot(b, L.fn, BX, z - L.w / 2, Math.PI / 2); z -= L.w; } return z; };
-  // four chunks (so the far ones can be culled): z 69 .. 34, 34 .. 8 (+ pos ronda at the T-junction), -7.5 .. -41.5, -41.5 .. -66.5
+  // four chunks (so the far ones can be culled): z 69 .. 34, 34 .. 8, -7.5 .. -41.5, -41.5 .. -66.5
   chunk((b) => { rowZ(b, 69, backRow.slice(0, 4)); for (let i = 0; i < 5; i++) tree(b, rr(-117, -105), rr(70, 80), rr(0.9, 1.3)); for (let i = 0; i < 3; i++) bush(b, rr(-110, -104.5), 0, rr(70, 80), rr(0.8, 1.2)); }, true);
-  chunk((b) => { rowZ(b, 33, backRow.slice(4)); placeLot(b, posRonda, BX - 0.2, 4.6, Math.PI / 2); }, true);
+  // no pos ronda here: the playable one is inside (west of the park); a second one across the road lured the cat to the gate
+  chunk((b) => { rowZ(b, 33, backRow.slice(4)); for (const [x, z] of [[-106.2, 6.4], [-107.4, 3.2]] as [number, number][]) bush(b, x, 0, z, 1.0); tree(b, -109, 5, 1.1); }, true);
   chunk((b) => {
     rowZ(b, -7.5, backRow2.slice(0, 4));
     // tiang listrik along the cross road (west sidewalk), wires along z
