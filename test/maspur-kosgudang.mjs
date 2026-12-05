@@ -107,8 +107,8 @@ async function doE(label, id, mis, [x, y, z, yaw]) {
 // gitar (room 15), Dewi on the railing upstairs reacts
 const g0 = await h.ev(() => window.__cat.kosgudang.stats.gitarReact);
 await doE('gitar', 'gitar', 'gitar', [109.0, 3.5, 25.5, 2.6]);
-await h.ev(() => { const c = window.__cat, b = c.cat.body; b.x = 108.0; b.z = 27.4; c.cat.yaw = 2.6; });
-await cam([108.7, 4.7, 26.7], [109.45, 3.75, 24.8]);
+await h.ev(() => { const c = window.__cat, b = c.cat.body; b.x = 108.3; b.z = 25.9; c.cat.yaw = 2.6; });
+await cam([108.4, 4.9, 27.4], [109.3, 4.0, 24.9]);
 await gw(0.3);
 await h.shot('kosgudang-gitar');
 await camOff();
