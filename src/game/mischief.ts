@@ -314,7 +314,7 @@ function breakFx(x: number, y: number, z: number, kind: 'glass' | 'pot', pr: Pro
   ctx.camRig.shake = 0.25;
 }
 
-function carry(id: string, obj: THREE.Object3D, rotY = Math.PI / 2, scale = 1) {
+export function carry(id: string, obj: THREE.Object3D, rotY = Math.PI / 2, scale = 1) {
   const cat = ctx.cat;
   cat.model.carry.add(obj);
   obj.position.set(0, 0, 0);

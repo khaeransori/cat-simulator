@@ -44,7 +44,7 @@ function noCatSign(w = 0.9) {
 }
 
 /** a fried chicken drumstick (paha) at x,y,z lying on its side */
-function drumstick(b: B, x: number, y: number, z: number, ry: number, s = 1) {
+export function drumstick(b: B, x: number, y: number, z: number, ry: number, s = 1) {
   b.push(x, y, z, ry);
   b.geo(new THREE.IcosahedronGeometry(0.1 * s, 0), 0xc77a24, 0, 0.07 * s, 0, { wob: 0.12 }, [1.35, 0.75, 1]);
   b.geo(new THREE.IcosahedronGeometry(0.045 * s, 0), 0xa85c18, 0.05 * s, 0.1 * s, 0.02, { wob: 0.15 });

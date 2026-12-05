@@ -55,6 +55,8 @@ export function buildBadges(): Badge[] {
     { id: 'ninja3', icon: '🥷', name: P('Ninja Malam', 'Night Ninja'), desc: P('Mengendap di belakang Pak Hansip pada 3 malam', 'Sneak up behind the night guard on 3 nights'), coins: 25, done: () => (ctx.save.ronda?.ninja || 0) >= 3, prog: () => [Math.min(3, ctx.save.ronda?.ninja || 0), 3] },
     { id: 'nasgor3', icon: '🍳', name: P('Pelanggan Setia', 'Regular Customer'), desc: P('Dapat telur dadar dari Pak Darto pada 3 malam', 'Get omelette from Darto on 3 nights'), coins: 20, done: () => (ctx.save.nasgor?.n || 0) >= 3, prog: () => [Math.min(3, ctx.save.nasgor?.n || 0), 3] },
     { id: 'karyo3', icon: '🎣', name: P('Juara Sungai', 'River Champ'), desc: P('Tunjukin ikan pesanan Pak Karyo pada 3 hari', "Show Karyo the fish he wished for on 3 days"), coins: 25, done: () => (ctx.save.karyo?.n || 0) >= 3, prog: () => [Math.min(3, ctx.save.karyo?.n || 0), 3] },
+    { id: 'malingAyam', icon: '🍗', name: P('Maling Ayam', 'Chicken Thief'), desc: P('Curi ayam goreng Mas Pur pada 3 hari berbeda', "Steal Mas Pur's fried chicken on 3 different days"), coins: 25, done: () => (ctx.save.maspur?.stolenDays || 0) >= 3, prog: () => [Math.min(3, ctx.save.maspur?.stolenDays || 0), 3] },
+    { id: 'diusirMasPur', icon: '💨', name: P('Diusir Mas Pur', 'Shooed by Mas Pur'), desc: P('Diusir keluar dari restoran Mas Pur 5 kali', "Get shooed out of Mas Pur's restaurant 5 times"), coins: 15, done: () => (ctx.save.maspur?.shooed || 0) >= 5, prog: () => [Math.min(5, ctx.save.maspur?.shooed || 0), 5] },
     { id: 'firstMischief', icon: '😼', name: P('Mulai Nakal', 'First Mischief'), desc: P('Lakukan kenakalan pertama', 'Do your first mischief'), coins: 5, done: () => MISCHIEF.some((m) => done(m.id)) },
   );
   for (const a of AREAS()) {

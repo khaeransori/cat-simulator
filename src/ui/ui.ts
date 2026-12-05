@@ -15,7 +15,7 @@ const qProgressUI = (d: any) => qProgress(d.q, d);
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 const hex = (n: number) => '#' + n.toString(16).padStart(6, '0');
 
-export type Face = 'cat' | 'lisa' | 'mama' | 'belang' | 'mpus' | 'dodi' | 'bayu' | 'hansip' | 'darto' | 'karyo';
+export type Face = 'cat' | 'lisa' | 'mama' | 'belang' | 'mpus' | 'dodi' | 'bayu' | 'hansip' | 'darto' | 'karyo' | 'maspur';
 
 export function faceSVG(kind: Face, fur?: number) {
   if (kind === 'mama') {
@@ -26,6 +26,9 @@ export function faceSVG(kind: Face, fur?: number) {
   }
   if (kind === 'hansip') {
     return `<svg viewBox="0 0 64 64" width="100%" height="100%"><rect width="64" height="64" fill="#1a2340"/><circle cx="52" cy="10" r="6" fill="#fff8d0"/><rect x="14" y="16" width="36" height="38" rx="3" fill="#a86f45"/><rect x="11" y="8" width="42" height="11" fill="#34502a"/><rect x="28" y="10" width="8" height="6" fill="#fdd835"/><rect x="24" y="18" width="28" height="4" fill="#111"/><rect x="22" y="28" width="5" height="7" fill="#1d1d24"/><rect x="37" y="28" width="5" height="7" fill="#1d1d24"/><rect x="22" y="39" width="20" height="4" fill="#2a1a10"/><rect x="26" y="45" width="12" height="3" fill="#6b2f22"/><rect x="8" y="54" width="48" height="10" fill="#3f5a2c"/><rect x="40" y="54" width="10" height="10" fill="#7b1f2b"/></svg>`;
+  }
+  if (kind === 'maspur') {
+    return `<svg viewBox="0 0 64 64" width="100%" height="100%"><rect width="64" height="64" fill="#fff3e0"/><rect x="44" y="36" width="16" height="12" rx="6" fill="#ffb74d"/><rect x="40" y="44" width="8" height="3" fill="#fff8e1"/><rect x="14" y="16" width="36" height="38" rx="3" fill="#c68a5c"/><rect x="12" y="8" width="40" height="11" fill="#ffc107"/><rect x="24" y="17" width="26" height="4" fill="#ffa000"/><rect x="22" y="28" width="5" height="7" fill="#1d1d24"/><rect x="37" y="28" width="5" height="7" fill="#1d1d24"/><rect x="20" y="39" width="24" height="5" fill="#2b1b10"/><rect x="25" y="46" width="14" height="3" fill="#7a3b2e"/><rect x="8" y="54" width="48" height="10" fill="#d32f2f"/><rect x="20" y="54" width="24" height="10" fill="#fafafa"/></svg>`;
   }
   if (kind === 'karyo') {
     return `<svg viewBox="0 0 64 64" width="100%" height="100%"><rect width="64" height="64" fill="#d8f0ff"/><rect y="50" width="64" height="14" fill="#4aa3df"/><rect x="14" y="20" width="36" height="34" rx="3" fill="#9c6a42"/><polygon points="32,2 2,22 62,22" fill="#d9b779"/><rect x="4" y="20" width="56" height="4" fill="#b8954f"/><rect x="14" y="24" width="6" height="8" fill="#b0b0b0"/><rect x="44" y="24" width="6" height="8" fill="#b0b0b0"/><rect x="22" y="30" width="5" height="6" fill="#1d1d24"/><rect x="37" y="30" width="5" height="6" fill="#1d1d24"/><rect x="22" y="40" width="20" height="4" fill="#d0d0d0"/><rect x="26" y="46" width="12" height="3" fill="#6b2f22"/><rect x="8" y="54" width="48" height="10" fill="#4f7aa3"/></svg>`;
@@ -494,7 +497,7 @@ export class UI {
       t.i = Math.min(t.full.length, n);
       $('dlgTxt').textContent = t.full.slice(0, t.i);
       const face = this.dialogQ[0]?.face;
-      sfx.voice(face === 'mama' ? 1.1 : face === 'lisa' ? 1.8 : face === 'belang' ? 1.2 : face === 'mpus' ? 1.6 : face === 'dodi' ? 1.05 : face === 'bayu' ? 0.95 : face === 'hansip' ? 0.85 : face === 'darto' ? 0.9 : face === 'karyo' ? 0.8 : 1.5, 0.05);
+      sfx.voice(face === 'mama' ? 1.1 : face === 'lisa' ? 1.8 : face === 'belang' ? 1.2 : face === 'mpus' ? 1.6 : face === 'dodi' ? 1.05 : face === 'bayu' ? 0.95 : face === 'hansip' ? 0.85 : face === 'darto' ? 0.9 : face === 'karyo' ? 0.8 : face === 'maspur' ? 0.9 : 1.5, 0.05);
     }
   }
 
