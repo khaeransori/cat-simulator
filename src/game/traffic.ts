@@ -782,17 +782,17 @@ export class Traffic {
       cat.shadow.position.set(b.x, b.y + 0.02, b.z);
       cat.shadow.scale.set(1, 1, 1);
     }
-    // the gate: cats stay inside the kompleks (also when riding)
-    if (b.x > 63.6 && Math.abs(b.z) < 4) {
+    // the east gate is open on foot (to the main road and Ayam Goreng Mas Pur), never riding a car
+    if (this.ride && b.x > 63.6 && Math.abs(b.z) < 4) {
       b.x = 63.6;
-      if (this.ride) this.ride = null;
+      this.ride = null;
     }
     if (b.x < -87.6 && Math.abs(b.z) < 5) {
       b.x = -87.6;
       if (this.ride) this.ride = null;
     }
     this.gateToastT -= dt;
-    if (playing && (b.x > 62.4 || b.x < -86.6) && Math.abs(b.z) < 3.6 && this.gateToastT <= 0) {
+    if (playing && b.x < -86.6 && Math.abs(b.z) < 3.6 && this.gateToastT <= 0) {
       this.gateToastT = 12;
       ctx.ui?.toast('🚧 ' + tr('gateNo'), 2.8);
     }

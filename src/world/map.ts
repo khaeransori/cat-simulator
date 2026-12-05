@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { StaticBuilder, mbox, lam, boxGeo, type AABB } from './builder';
 import { Physics } from './physics';
 import { buildHouses, DECOR_RECTS } from './houses/index';
+import { buildMasPur, type RestoOut } from './maspur/build';
 import { mockShot } from './houses/mock';
 import { buildParkedCar, buildParkedMotor, buildGerobak, type Parked } from '../entities/vehicles';
 
@@ -44,6 +45,8 @@ export interface World {
   fishShadows: THREE.Object3D[];
   /** glow spots for night/rain (weather.ts): window glass boxes (out = facing outdoors) and street lamp heads */
   glow: { windows: { x0: number; y0: number; z0: number; x1: number; y1: number; z1: number; px: number; pz: number }[]; lamps: THREE.Vector3[]; indoor: { x0: number; z0: number; x1: number; z1: number }[] };
+  /** Ayam Goreng Mas Pur area (world/maspur/build.ts) */
+  maspur: RestoOut;
 }
 
 const C = {
@@ -105,6 +108,7 @@ export function buildWorld(scene: THREE.Scene): World {
   const gates: World['gates'] = {};
   const fishShadows: THREE.Object3D[] = [];
   const glow: World['glow'] = { windows: [], lamps: [], indoor: [] };
+  let maspur: RestoOut | null = null;
   const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
 
   const addProp = (id: string, obj: THREE.Object3D, surface: number, data?: any) => {
@@ -342,7 +346,7 @@ export function buildWorld(scene: THREE.Scene): World {
   // an invisible wall keeps cats and neighbours inside the kompleks
   S.mm(64, 0, -5, 65.6, 3.4, -3.75, 0x6d737c);
   S.mm(64, 0, 3.75, 65.6, 3.4, 5, 0x6d737c);
-  S.wall(63.9, 0, -3.75, 65.7, 4.5, 3.75);
+  // (the gate is open for the cat too: the way out to the main road and Ayam Goreng Mas Pur)
   S.mm(63.9, 0.3, 3.8, 64, 0.7, 4.7, 0x3e434b, { collide: false });
   S.mm(63.9, 0.3, -4.7, 64, 0.7, -3.8, 0x3e434b, { collide: false });
   // security booth next to the gate
@@ -367,6 +371,7 @@ export function buildWorld(scene: THREE.Scene): World {
     const shops: [number, number, number, number][] = [];
     for (let z = -80, i = 0; z < 80; z += 10, i++) shops.push([z, z + 10, SW[i % 6], SA[(i * 5) % 6]]);
     for (const [z0, z1, wall, awn] of shops) {
+      if (z0 >= 10 && z0 < 60) continue; // Gang A / Mas Pur block / Gang B (world/maspur)
       S.mm(91.4, 0, z0, 95.5, 5.2 + ((z0 * 7) % 3 + 3) % 3 * 0.6, z1, wall);
       S.mm(91.2, 0.2, z0 + 1.2, 91.45, 2.6, z1 - 1.2, 0x3e5161, { collide: false });
       S.mm(90.2, 2.8, z0 + 0.6, 91.4, 3.0, z1 - 0.6, awn, { collide: false });
@@ -1570,6 +1575,29 @@ export function buildWorld(scene: THREE.Scene): World {
     for (const c of H.cols) S.mm(c.x0, c.y0, c.z0, c.x1, c.y1, c.z1, 0, { visible: false, cam: c.cam, tag: c.tag });
     for (const w of H.wins) glow.windows.push(w);
     placeParkedVehicles(S, scene);
+    // Ayam Goreng Mas Pur area across the main road (restoran, Kos Putri, Gudang, lorong kucing)
+    {
+      const R = buildMasPur(scene);
+      for (const c of R.cols) S.mm(c.x0, c.y0, c.z0, c.x1, c.y1, c.z1, 0, { visible: false, cam: c.cam });
+      for (const [k, v] of Object.entries(R.pts)) pts['mp_' + k] = v;
+      maspur = R;
+      const r = R.rects;
+      zones.push({ id: 'dapur', ...r.dapur }, { id: 'maspur', ...r.resto }, { id: 'kos', ...r.kos }, { id: 'gudang', ...r.gudang }, { id: 'lorong', ...r.lorong });
+      zones.push({ id: 'jalanraya', x0: 66, z0: -5.2, x1: 140, z1: 60 });
+      glow.indoor.push(r.resto, r.kos, r.gudang);
+      rects.push({ x0: 89.6, z0: 13, x1: 136, z1: 18, c: '#8b8f96' }, { x0: 89.6, z0: 53, x1: 136, z1: 58, c: '#8b8f96' }, { x0: 78.4, z0: -5, x1: 89.6, z1: 60, c: '#8b8f96' }, { x0: 66, z0: -3.5, x1: 78.4, z1: 3.5, c: '#8b8f96' });
+      rects.push({ x0: r.resto.x0, z0: r.resto.z0, x1: r.resto.x1, z1: r.resto.z1, c: '#e57373' }, { x0: r.kos.x0, z0: 19.6, x1: r.kos.x1, z1: r.kos.z1, c: '#ce93d8' }, { x0: r.gudang.x0, z0: 19.6, x1: r.gudang.x1, z1: r.gudang.z1, c: '#b0bec5' }, { x0: r.lorong.x0, z0: r.lorong.z0, x1: r.lorong.x1, z1: r.lorong.z1, c: '#a1887f' });
+      // the reachable outside: gate road -> main road (between the gate and Gang B) -> Gang A/B and the block
+      const IW = 6;
+      S.wall(66, 0, -5.4, 78.4, IW, -5.2); // gate road, north side
+      S.wall(66, 0, 5.2, 78.2, IW, 5.4); // gate road, south side
+      S.wall(78.2, 0, -5.4, 91.4, IW, -5.2); // main road, north end (just past the gate)
+      S.wall(78.0, 0, 5.2, 78.2, IW, 60); // west kerb of the main road, south of the gate road
+      S.wall(78.0, 0, 59.7, 140, IW, 59.9); // south end: beyond Gang B
+      S.wall(91.4, 0, 11.3, 140, IW, 11.5); // north of Gang A (shops behind)
+      S.wall(91.4, 0, -5.4, 91.6, IW, 11.5); // backs of the shops between the gate and Gang A
+      S.wall(136, 0, 11.3, 136.2, IW, 59.9); // east end of the gangs
+    }
     (window as any).__houses = { tris: H.tris, cols: H.cols.length, colList: H.cols.map((c) => ({ minX: c.x0, minY: c.y0, minZ: c.z0, maxX: c.x1, maxY: c.y1, maxZ: c.z1, tag: c.tag })), wins: H.wins.length, rects: DECOR_RECTS, mockShot, chunks: H.group.children.map((m: any) => [m.name, m.geometry.getAttribute('position').count / 3, m.geometry.boundingSphere?.radius]) };
   }
   // Build
@@ -1577,7 +1605,7 @@ export function buildWorld(scene: THREE.Scene): World {
   const mesh = S.build(mat);
   scene.add(mesh);
   const phys = new Physics(S.colliders);
-  return { mesh, phys, pts, props, gates, water, zones, rects, dogYard, anim, fishShadows, glow };
+  return { mesh, phys, pts, props, gates, water, zones, rects, dogYard, anim, fishShadows, glow, maspur: maspur! };
 }
 
 // ---------- prop mesh builders ----------
