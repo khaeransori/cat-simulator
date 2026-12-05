@@ -37,6 +37,14 @@ async function walkTo(x, z, maxSec = 25, tol = 0.6) {
   await p.keyboard.up('KeyW');
   return pos;
 }
+/** teleport, then wait in GAME time (frames really ran) before reading the nearest interactable */
+async function tp(x, y, z, yaw, sec = 0.35) {
+  await h.tp(x, y, z, yaw, 0);
+  await gw(sec);
+  await h.ev(([x, y, z]) => { const b = window.__cat.cat.body; if (Math.hypot(b.x - x, b.z - z) > 0.3) { b.x = x; b.y = y; b.z = z; } }, [x, y, z]);
+  await gw(0.1);
+  return h.ev(() => window.__cat.interact.current?.id);
+}
 const cam = (pos, look) => h.ev(([pp, l]) => { const c = window.__cat; const V = c.camera.position.constructor; c.camRig.override = { pos: new V(...pp), look: new V(...l) }; c.camera.position.set(...pp); }, [pos, look]);
 const camOff = () => h.ev(() => (window.__cat.camRig.override = null));
 const wake = () => h.ev(() => { const c = window.__cat.cat; c.setState('free'); });
@@ -52,7 +60,7 @@ check('Mbak Ayu: kerudung + long sleeves + long bottom', ['pashmina', 'bergo'].i
 check('Mbak Dewi: no hijab, still long sleeves + long bottom', !['pashmina', 'bergo', 'kerudungAnak'].includes(dewiO.head) && dewiO.long && dewiO.bottom !== 'pendek');
 
 // park the cat in the yard (near, so everyone is drawn) and let them walk their routes
-await h.tp(108.5, 0.1, 16.5, 0);
+await tp(108.5, 0.1, 16.5);
 const t0 = await h.ev(() => window.__cat.time);
 const seen = await until(() => {
   const K = window.__cat.kosgudang;
@@ -79,15 +87,15 @@ await gw(0.6);
 await h.shot('kosgudang-teras');
 await camOff();
 // meow near Ayu: "Pus, sini, pus!"
-await h.tp(111.0, 0.3, 22.4, 0);
+await tp(111.0, 0.3, 22.4);
 const pus0 = await h.ev(() => window.__cat.kosgudang.stats.pus);
-await h.key('KeyM', 600);
-const pus1 = await h.ev(() => window.__cat.kosgudang.stats.pus);
+await h.key('KeyM', 100);
+const pus1 = await until((p0) => window.__cat.kosgudang.stats.pus > p0 && window.__cat.kosgudang.stats.pus, 3, pus0);
 check('meow near a resident → "Pus, sini, pus!"', pus1 > pus0);
 
 // ---------- mischief, every one via teleport + E ----------
 async function doE(label, id, mis, [x, y, z, yaw]) {
-  const cur = await h.tp(x, y, z, yaw, 600);
+  const cur = await tp(x, y, z, yaw);
   await h.key('KeyE', 300);
   const ok = await until((m) => window.__cat.day.doneToday.has(m), 6, mis);
   check(`${label}: E on "${id}" → ${mis}`, cur === id && !!ok, `current=${cur}`);
@@ -104,8 +112,8 @@ await gw(1.2);
 const g1 = await h.ev(() => ({ r: window.__cat.kosgudang.stats.gitarReact, n: window.__cat.save.kosgudang.gitar }));
 check('gitar: resident says "Wah, kucing pintar main gitar!" + save.kosgudang.gitar++', g1.r > g0 && g1.n >= 1, JSON.stringify(g1));
 // boneka hug (non-mischief)
-let bon = await h.tp(108.6, 3.5, 28.5, -0.55, 600);
-if (bon !== 'boneka') { console.log('boneka retry', JSON.stringify(await h.ev(() => ({ st: window.__cat.cat.state, b: window.__cat.cat.body, mode: window.__cat.mode, dlg: window.__cat.dialogOpen })))); await gw(1); bon = await h.tp(108.6, 3.5, 28.5, -0.55, 900); }
+let bon = await tp(108.6, 3.5, 28.5, -0.55);
+if (bon !== 'boneka') { console.log('boneka retry', JSON.stringify(await h.ev(() => ({ st: window.__cat.cat.state, b: window.__cat.cat.body, mode: window.__cat.mode, dlg: window.__cat.dialogOpen })))); await gw(1); bon = await tp(108.6, 3.5, 28.5, -0.55); }
 await h.key('KeyE', 300);
 check('boneka kucing in room 15: hug interaction', bon === 'boneka', String(bon));
 await gw(1);
@@ -133,7 +141,7 @@ const sh1 = await h.ev(() => window.__cat.kosgudang.stats.shoos);
 check('Ayu: "Iiih kucing! Kasurku!" + gentle shoo out of room 13', !!out13 && sh1 > sh0);
 // the other beds are nap spots too (all four open rooms)
 for (const [id, pos] of [['kasur_k11', [105.4, 0.3, 28.5, -0.2]], ['kasur_k15', [107.6, 3.5, 28.5, 0]], ['kasur_k16', [111.6, 3.5, 28.5, 0.2]]]) {
-  const cur = await h.tp(...pos, 600);
+  const cur = await tp(...pos);
   check(`nap spot ${id} reachable`, cur === id, String(cur));
 }
 // karung (gudang), Joko grumbles
@@ -145,7 +153,7 @@ const kg = await h.ev(() => ({ g: window.__cat.kosgudang.stats.karungGrumble, ri
 check('karung: rice spills (pile visible) + Joko grumbles', kg.rice && kg.g > kg0, JSON.stringify(kg));
 await wake();
 await h.ev(() => { const j = window.__cat.kosgudang.joko.h; j.state = 'wait'; j.cooldown = 30; j.pathI = 6; j.body.x = 114.75; j.body.z = 20.6; j.resetNav(); });
-await h.tp(121.5, 0.12, 20.5, 0, 300);
+await tp(121.5, 0.12, 20.5, 0);
 await cam([121.2, 2.4, 21.2], [119.6, 0.4, 24.0]);
 await gw(0.8);
 await h.shot('kosgudang-karung');
@@ -153,7 +161,7 @@ await camOff();
 // tikus_gudang: the mouse flees (cat ~2 m), then a touch → squeak + escape into a hole
 await gw(3);
 const m0 = await h.ev(() => { const m = window.__cat.kosgudang.mice[0]; m.state = 'roam'; m.queue.length = 0; return { x: m.x, z: m.z, st: m.state }; });
-await h.tp(m0.x + 1.9, 0.12, m0.z, -Math.PI / 2, 0);
+await tp(m0.x + 1.9, 0.12, m0.z, -Math.PI / 2);
 await gw(0.25);
 const fl = await h.ev(([cx]) => { const m = window.__cat.kosgudang.mice[0]; return { st: m.state, sp: m.speed }; }, [m0.x]);
 await gw(0.6);
@@ -162,7 +170,7 @@ check('mouse flees fast when the cat is near', fl.st === 'flee' && fl.sp > 3 && 
 // pounce with E (interactable 'tikus' within 1.6 m) — freeze it a moment so the test can line up
 const touched = [];
 for (let i = 0; i < 10 && (await h.ev(() => window.__cat.save.kosgudang.mice)) < 5; i++) {
-  await h.tp(108.5, 0.1, 16.5, 0, 0); // away, so it dares to come out
+  await tp(108.5, 0.1, 16.5, 0); // away, so it dares to come out
   await h.ev(() => { const m = window.__cat.kosgudang.mice[0]; if (m.state === 'gone') m.t = 0; });
   await until(() => window.__cat.kosgudang.mice[0].state !== 'gone' && window.__cat.kosgudang.mice[0].state !== 'escape', 8);
   await gw(0.5);
@@ -181,7 +189,7 @@ for (let i = 0; i < 10 && (await h.ev(() => window.__cat.save.kosgudang.mice)) <
   await gw(0.3);
   touched.push(await h.ev(() => window.__cat.kosgudang.mice[0].state));
   if (i === 0) {
-    await h.tp(122.0, 0.12, 27.6, Math.PI / 2, 0);
+    await tp(122.0, 0.12, 27.6, Math.PI / 2);
     await cam([121.0, 2.2, 24.2], [122.5, 0.3, 28.5]);
     await gw(0.2);
     await h.shot('kosgudang-tikus');
@@ -192,12 +200,12 @@ for (let i = 0; i < 10 && (await h.ev(() => window.__cat.save.kosgudang.mice)) <
 const mice = await h.ev(() => ({ n: window.__cat.save.kosgudang.mice, done: window.__cat.day.doneToday.has('tikus_gudang'), badge: window.__cat.save.badges ? null : null }));
 check('mouse touched 5x (squeak + into a hole), save.kosgudang.mice = 5, tikus_gudang done', mice.n >= 5 && mice.done && touched.filter((s) => s === 'escape' || s === 'gone').length >= 5, JSON.stringify({ mice, touched }));
 // back after ~30 s
-await h.tp(108.5, 0.1, 16.5, 0, 0);
+await tp(108.5, 0.1, 16.5, 0);
 const back = await until(() => window.__cat.kosgudang.mice[0].state !== 'gone', 40);
 check('the mouse comes back out after ~30 s', !!back);
 // gudang shot with Joko + the mouse
 await h.ev(() => { const K = window.__cat.kosgudang, a = K.joko; a.h.pathI = 2; a.h.body.x = 122.4; a.h.body.z = 26.3; a.h.yaw = -Math.PI / 2; a.h.state = 'patrol'; a.h.cooldown = 30; a.h.model.setMouth('smile'); K.carrying = true; a.h.resetNav(); const m = K.mice[0]; m.state = 'pause'; m.t = 99; m.x = 123.6; m.z = 26.1; });
-await h.tp(122.3, 0.12, 21.6, 0, 200);
+await tp(122.3, 0.12, 21.6, 0);
 await cam([118.6, 2.2, 23.6], [121.6, 0.7, 26.2]);
 await gw(0.5);
 await h.shot('kosgudang-gudang');
@@ -213,7 +221,7 @@ check('stickers Anak Kos + Pemburu Tikus earned', badges.every(Boolean), JSON.st
 // ---------- hideout: the box in room 16 ----------
 await gw(3);
 await h.dialogs();
-const hb = await h.tp(111.35, 3.5, 27.3, Math.PI / 2, 900);
+const hb = await tp(111.35, 3.5, 27.3, Math.PI / 2);
 await h.key('KeyE', 600);
 const hid = await h.ev(() => { const c = window.__cat, b = c.cat.body; const j = c.npcs.find((n) => n.name === 'joko'); const d = c.kosgudang.dewi.h; return { hidden: c.catHidden(), see: [j, d].map((n) => n.canSee(b.x, b.y, b.z)), st: c.cat.state }; });
 check('room 16 box: hide → ctx.catHidden() and canSee false', hb === 'kardus_kos' && hid.hidden && hid.see.every((s) => !s), JSON.stringify({ hb, hid }));
@@ -221,7 +229,7 @@ await wake();
 // teras chair (non-mischief)
 await h.ev(() => { const a = window.__cat.kosgudang.ayu; a.h.pathI = 0; a.h.body.x = 111.3; a.h.body.y = 0.3; a.h.body.z = 26.6; a.h.state = 'wait'; a.h.waitT = 30; a.arrivedI = -1; a.act = ''; });
 await gw(0.3);
-const ch = await h.tp(112.0, 0.3, 22.75, 0, 600);
+const ch = await tp(112.0, 0.3, 22.75, 0);
 await h.key('KeyE', 600);
 const sit = await h.ev(() => ({ s: window.__cat.cat.state, k: window.__cat.kosgudang.catSitting, y: window.__cat.cat.body.y }));
 check('teras plastic chair: sit', ch === 'kursi_teras' && sit.s === 'ride' && sit.k, JSON.stringify({ ch, sit }));
@@ -229,7 +237,7 @@ await p.keyboard.down('KeyW'); await gw(0.4); await p.keyboard.up('KeyW');
 check('moving gets up from the chair', (await h.ev(() => window.__cat.cat.state)) !== 'ride');
 
 // ---------- the cat walks up the kos stairs (real input) to the rooms ----------
-await h.tp(110.5, 0.1, 21.0, 0);
+await tp(110.5, 0.1, 21.0);
 let ok = true, r;
 for (const [x, z] of [[112.0, 22.05], [106.5, 22.05], [104.9, 22.3], [104.9, 23.2], [108.5, 23.3], [108.5, 25.5]]) {
   r = await walkTo(x, z, 25, 0.45);
@@ -249,7 +257,7 @@ check('night: Joko off, Ayu + Dewi inside their rooms, room lights on, 2nd mouse
 await gw(25);
 const nt2 = await h.ev(() => { const K = window.__cat.kosgudang; return [K.ayu.h.body.z, K.dewi.h.body.z].every((z) => z > 24.18); });
 check('night: they stay inside', nt2);
-await h.tp(108.5, 0.1, 17.0, 0, 200);
+await tp(108.5, 0.1, 17.0, 0);
 await cam([108.0, 3.0, 15.5], [109.5, 2.4, 25.0]);
 await gw(0.6);
 await h.shot('kosgudang-night');
