@@ -303,10 +303,11 @@ export function buildRenov(n: number): RenovOut {
     for (const dx of [-2.3, 2.3]) lit.span(s.position.x + dx - 0.02, s.position.x + dx + 0.02, yB - 0.4, yB + 0.4, zB - 0.02, zB + 0.01, 0x8d6e63, { wob: 0 });
   }
 
-  const gB = b.build(MAT, SIGN_MAT), gG = gl.build(GLASS), gL = lit.build(BASIC);
-  for (const g of [gB, gG, gL]) g.traverse((o: any) => { if (o.isMesh) o.castShadow = o.receiveShadow = false; });
-  gG.traverse((o: any) => { if (o.isMesh) o.renderOrder = 2; });
-  group.add(gB, gG, gL);
+  const bl = (x: B, m: THREE.Material) => (x.parts.length ? x.build(m, SIGN_MAT) : null);
+  const gB = bl(b, MAT), gG = bl(gl, GLASS), gL = bl(lit, BASIC);
+  for (const g of [gB, gG, gL]) g?.traverse((o: any) => { if (o.isMesh) o.castShadow = o.receiveShadow = false; });
+  gG?.traverse((o: any) => { if (o.isMesh) o.renderOrder = 2; });
+  for (const g of [gB, gG, gL]) if (g) group.add(g);
   for (const c of [...b.cols, ...gl.cols]) {
     const cam = c.cam ?? !((c.y1 - c.y0) < 1.3 && c.y1 < 2.05);
     cols.push({ minX: c.x0, minY: c.y0, minZ: c.z0, maxX: c.x1, maxY: c.y1, maxZ: c.z1, cam, tag: 'maspurRenov' });

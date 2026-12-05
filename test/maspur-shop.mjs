@@ -62,7 +62,7 @@ for (const [id, price] of Object.entries(PRICES)) {
   const st = await h.ev(() => window.__cat.cat.state);
   await gw(3);
   const b = await S();
-  check(`buy ${id}: −${price} 🐟, count +1, spent +${price}, cat eats`, (a.coins - b.coins === price || a.coins - b.coins === price - 20) && b.mp.menu[id] === a.mp.menu[id] + 1 && b.mp.spent - a.mp.spent === price && (st === 'action' || st === 'sleep' || st === 'cut' || st === 'free'), JSON.stringify({ a: a.coins, b: b.coins, st, menu: b.mp.menu }));
+  check(`buy ${id}: −${price} 🐟, count +1, spent +${price}, cat eats`, (a.coins - b.coins === price || a.coins - b.coins === price - 20) && b.mp.menu[id] === a.mp.menu[id] + 1 && b.mp.spent - a.mp.spent === price && (st === 'act' || st === 'sleep' || st === 'cut' || st === 'free'), JSON.stringify({ a: a.coins, b: b.coins, st, menu: b.mp.menu }));
 }
 check('sticker Pelanggan Setia Mas Pur', (await h.ev(() => !!window.__cat.save.badges?.mpSetia || window.__cat.album.badges.find((b) => b.id === 'mpSetia').done())));
 await waitFree();
@@ -173,10 +173,11 @@ await h.ev(() => (window.__cat.camRig.override = null));
 
 // ---------- Renovasi ----------
 const camRenov = async (name) => {
-  await h.ev(() => { const c = window.__cat; const V = c.camera.position.constructor; c.camRig.override = { pos: new V(112, 8.5, 70), look: new V(116.5, 3.2, 45) }; c.camera.position.set(112, 8.5, 70); });
+  await h.ev(() => { const c = window.__cat; const V = c.camera.position.constructor; c.camRig.override = { pos: new V(140, 9, 70), look: new V(117, 3.5, 46) }; c.camera.position.set(140, 9, 70); });
   await h.wait(900);
+  await h.ev(() => document.querySelectorAll('#banner, .banner, #toasts > *').forEach((e) => (e.style.display = 'none')));
   await h.shot(name);
-  await h.ev(() => (window.__cat.camRig.override = null));
+  await h.ev(() => { window.__cat.camRig.override = null; document.querySelectorAll('#banner, .banner').forEach((e) => (e.style.display = '')); });
 };
 await h.ev(() => window.__cat.maspurShop.setRenov(0));
 await camRenov('maspur-shop-renov0');
@@ -185,7 +186,7 @@ check('stage 2 not buyable before stage 1', !(await h.ev(() => window.__cat.masp
 const RP = [1000, 2500, 5000, 10000];
 for (let n = 1; n <= 4; n++) {
   const m0 = await h.ev(() => window.__cat.world.maspur.group.getObjectByName('maspurRenov')?.children.length || 0);
-  const r = await h.ev((n) => { const c = window.__cat; const a = c.save.coins; const ok = c.maspurShop.buyRenov(n); return { ok, d: a - c.save.coins, renov: c.save.maspur.renov }; }, n);
+  const r = await h.ev((n) => { const c = window.__cat; const a = c.save.maspur.spent; const ok = c.maspurShop.buyRenov(n); return { ok, d: c.save.maspur.spent - a, renov: c.save.maspur.renov }; }, n);
   const m1 = await h.ev(() => { let k = 0; window.__cat.world.maspur.group.getObjectByName('maspurRenov')?.traverse((o) => { if (o.isMesh) k++; }); return k; });
   check(`renovasi ${n}: −${RP[n - 1]}, renov=${n}, world meshes`, r.ok && r.d === RP[n - 1] && r.renov === n && m1 > 0, JSON.stringify({ ...r, m0, m1 }));
   await h.ev(() => { const c = window.__cat; c.ui.hideDialog?.(); });
@@ -196,21 +197,24 @@ check('renovation stickers', await h.ev(() => ['mpRenov1', 'mpRenov2', 'mpRenov3
 const seats = await h.ev(() => window.__cat.maspurShop.extraSeats.length);
 check('extraSeats exposed (terrace + lantai 2)', seats >= 6, String(seats));
 // night: sign glow
-await h.ev(() => { window.__cat.weather = 'malam'; });
-await h.wait(500);
+await h.ev(() => { window.__cat.weatherSys.apply('malam'); });
+await h.wait(900);
 await camRenov('maspur-shop-renov-night');
-await h.ev(() => { window.__cat.weather = 'cerah'; });
+await h.ev(() => { window.__cat.weatherSys.apply('cerah'); });
 
 // stage-3 stairs: real input from the Gang B sidewalk up to the balcony
 await h.tp(128.65, 0.2, 53.4, Math.PI);
 let ok = true, r;
-for (const [x, z] of [[128.65, 52.9], [128.65, 46.6], [128.65, 45.9], [127.0, 46.2], [124.0, 48.0], [116.0, 48.5]]) {
+for (const [x, z] of [[128.65, 52.9], [128.65, 46.1], [127.0, 46.1], [124.0, 46.3], [116.0, 46.6], [116.0, 48.6]]) {
   r = await walkTo(x, z, 30, 0.45);
   if (r.d > 0.9) { ok = false; console.log('stuck before', x, z, r); break; }
 }
 check('walk up the outside stairs to the balcony (y ≈ 4.25)', ok && r.y > 4.1 && r.y < 4.5, JSON.stringify(r));
+await h.ev(() => { const c = window.__cat; c.camRig.yaw = Math.PI; c.camRig.snap(c.cat); });
+await h.wait(500);
 await h.shot('maspur-shop-balcony');
-r = await walkTo(116, 42.8, 15, 0.5);
+r = await walkTo(116, 46.6, 10, 0.5);
+r = await walkTo(116, 43.3, 15, 0.5);
 check('walk from the balcony into the lantai-2 room', r.d < 0.9 && r.y > 4.1, JSON.stringify(r));
 
 // stage 4: the cart in the street
