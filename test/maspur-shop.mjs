@@ -164,15 +164,14 @@ for (const [id, price] of DEC) {
   const r = await h.ev((id) => { const c = window.__cat; const a = c.save.coins; const ok = c.decor.buy(id); return { ok, d: a - c.save.coins, own: !!c.save.decor[id] }; }, id);
   check(`decor ${id}: bought for ${price}`, r.ok && r.d === price && r.own, JSON.stringify(r));
 }
+const DCAM = { kursiMerah: [[-9.4, 1.7, -16.0], [-6.95, 0.4, -17.05]], lampuGantung: [[-15.0, 1.8, -15.0], [-17.6, 2.0, -16.6]], etalaseMini: [[-18.6, 1.7, -15.6], [-21.2, 0.6, -16.6]], papanMasPur: [[-9.6, 1.9, -16.6], [-6.35, 2.0, -17.8]] };
+await h.ev(() => { document.getElementById('toasts')?.replaceChildren(); });
 for (const [id] of DEC) {
-  await h.ev((id) => { const c = window.__cat; const d = c.decor.constructor.DECOR_BY?.[id]; void d; }, id);
+  const [cp, lk] = DCAM[id];
+  await h.ev(([cp, lk]) => { const c = window.__cat; const V = c.camera.position.constructor; c.camRig.override = { pos: new V(...cp), look: new V(...lk) }; c.camera.position.set(...cp); }, [cp, lk]);
+  await h.wait(800);
+  await h.shot('maspur-shop-decor-' + id);
 }
-await h.ev(() => { const c = window.__cat; const V = c.camera.position.constructor; c.camRig.override = { pos: new V(-11.5, 2.0, -14.2), look: new V(-14.5, 1.0, -17.6) }; c.camera.position.set(-11.5, 2.0, -14.2); });
-await h.wait(900);
-await h.shot('maspur-shop-decor-west');
-await h.ev(() => { const c = window.__cat; const V = c.camera.position.constructor; c.camRig.override = { pos: new V(-10.2, 1.9, -14.4), look: new V(-6.6, 1.0, -17.6) }; c.camera.position.set(-10.2, 1.9, -14.4); });
-await h.wait(900);
-await h.shot('maspur-shop-decor-east');
 await h.ev(() => (window.__cat.camRig.override = null));
 
 // ---------- Renovasi ----------
@@ -232,8 +231,8 @@ check('stage-4 cart seller active by day and moves', c0.act && c0.vis && Math.hy
 const pushed = await h.ev(async () => {
   const c = window.__cat, s = c.maspurShop, cp = s.cart.position;
   const b = c.cat.body; b.x = cp.x; b.z = cp.z + 0.05; b.y = 0.05; b.vx = b.vz = 0; c.cat.setState('free');
-  const p0 = s.cartPushes;
-  await new Promise((r) => setTimeout(r, 600));
+  const p0 = s.cartPushes, t0 = c.time;
+  for (let i = 0; i < 200 && c.time - t0 < 0.5; i++) await new Promise((r) => setTimeout(r, 50));
   const fx = Math.sin(s.cartYaw), fz = Math.cos(s.cartYaw);
   const dx = b.x - s.cart.position.x, dz = b.z - s.cart.position.z;
   return { pushes: s.cartPushes - p0, side: Math.abs(dx * fz - dz * fx) };
