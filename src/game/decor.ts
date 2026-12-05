@@ -43,10 +43,10 @@ export const DECOR: DecorDef[] = [
   { id: 'balonRumah', icon: '🎈', name: P('Balon pesta', 'Party balloons'), desc: P('Tepuk, balonnya goyang!', 'Bat them and they bob!'), price: 35, pos: V(-17.0, 0.9, -18.25), cam: V(-15.2, 1.6, -15.3) },
   { id: 'kue', icon: '🎂', name: P('Kue ulang tahun', 'Birthday cake'), desc: P('Tiup lilinnya, hore!', 'Blow out the candles, hooray!'), price: 50, pos: V(-10.4, 0.45, -13.75), cam: V(-11.8, 1.5, -16.0) },
   // Koleksi Mas Pur (weekly drop "Ayam Goreng Mas Pur")
-  { id: 'kursiMerah', icon: '🪑', name: P('Kursi plastik merah', 'Red plastic chair'), desc: P('Kursi warung Mas Pur. Lompat dan duduk!', "Mas Pur's diner chair. Hop up and sit!"), price: 400, pos: V(-6.95, 0, -17.05), cam: V(-9.4, 1.7, -16.0) },
+  { id: 'kursiMerah', icon: '🪑', name: P('Kursi plastik merah', 'Red plastic chair'), desc: P('Kursi warung Mas Pur. Lompat dan duduk!', "Mas Pur's diner chair. Hop up and sit!"), price: 400, pos: V(-14.25, 0, -18.4), cam: V(-13.7, 1.6, -15.9) },
   { id: 'lampuGantung', icon: '🏮', name: P('Lampu gantung', 'Hanging lamp'), desc: P('Menyala hangat kalau malam.', 'Glows warm at night.'), price: 700, pos: V(-17.6, 2.2, -16.6), cam: V(-15.0, 1.8, -15.0) },
   { id: 'etalaseMini', icon: '🍗', name: P('Etalase mini', 'Mini chicken display'), desc: P('Ada ayam goreng! Sepotong tiap hari.', 'Fried chicken inside! One piece a day.'), price: 1500, pos: V(-21.2, 0, -16.6), cam: V(-18.6, 1.7, -15.6) },
-  { id: 'papanMasPur', icon: '🪧', name: P('Papan "Mas Pur"', '"Mas Pur" sign'), desc: P('Papan nama warung favorit.', 'The favourite diner\'s sign board.'), price: 1000, pos: V(-6.35, 2.0, -17.8), cam: V(-9.6, 1.9, -16.6) },
+  { id: 'papanMasPur', icon: '🪧', name: P('Papan "Mas Pur"', '"Mas Pur" sign'), desc: P('Papan nama warung favorit.', 'The favourite diner\'s sign board.'), price: 1000, pos: V(-14.25, 2.0, -18.8), cam: V(-13.9, 1.8, -15.6) },
 ];
 export const DECOR_BY: Record<string, DecorDef> = Object.fromEntries(DECOR.map((d) => [d.id, d]));
 
@@ -488,13 +488,13 @@ export class DecorSystem {
         break;
       }
       case 'kursiMerah': {
-        // Mas Pur's red plastic chair: one collider (seat 0.45) the cat jumps onto, backrest against the wall
-        const x = -6.95, z = -17.05, c = 0xd32f2f, c2 = 0xb71c1c;
+        // Mas Pur's red plastic chair against the north wall (sitter faces +z, into the room); one collider (seat 0.45)
+        const x = -14.25, z = -18.4, c = 0xd32f2f, c2 = 0xb71c1c;
         S.box(x, 0.4, z, 0.46, 0.05, 0.46, c, { collide: false });
         S.mm(x - 0.23, 0, z - 0.23, x + 0.23, 0.45, z + 0.23, 0, { visible: false });
         for (const [dx, dz] of [[-0.19, -0.19], [0.19, -0.19], [-0.19, 0.19], [0.19, 0.19]]) S.box(x + dx, 0, z + dz, 0.05, 0.4, 0.05, c2, { collide: false });
-        S.mm(x + 0.19, 0.45, z - 0.23, x + 0.24, 0.95, z + 0.23, c, { collide: false });
-        S.mm(x + 0.2, 0.62, z - 0.16, x + 0.245, 0.7, z + 0.16, c2, { collide: false, jitter: 0 });
+        S.mm(x - 0.23, 0.45, z - 0.24, x + 0.23, 0.95, z - 0.19, c, { collide: false });
+        S.mm(x - 0.16, 0.62, z - 0.245, x + 0.16, 0.7, z - 0.2, c2, { collide: false, jitter: 0 });
         break;
       }
       case 'lampuGantung': {
@@ -548,9 +548,9 @@ export class DecorSystem {
         break;
       }
       case 'papanMasPur': {
-        // "MAS PUR" sign board on the east wall (faces -x, into the room), above the red chair
-        const x = -6.33, z = -17.8;
-        S.mm(x - 0.04, 1.68, z - 0.62, x, 2.32, z + 0.62, 0xffc107, { collide: false });
+        // "MAS PUR" sign board on the north wall (faces +z, into the room), above the red chair
+        const x = -14.25, z = -18.83;
+        S.mm(x - 0.62, 1.68, z, x + 0.62, 2.32, z + 0.04, 0xffc107, { collide: false });
         const c = document.createElement('canvas');
         c.width = 256;
         c.height = 128;
@@ -571,8 +571,7 @@ export class DecorSystem {
         const tex = new THREE.CanvasTexture(c);
         tex.colorSpace = THREE.SRGBColorSpace;
         const pl = new THREE.Mesh(new THREE.PlaneGeometry(1.14, 0.57), new THREE.MeshLambertMaterial({ map: tex }));
-        pl.position.set(x - 0.045, 2.0, z);
-        pl.rotation.y = -Math.PI / 2;
+        pl.position.set(x, 2.0, z + 0.045);
         objs.push(pl);
         break;
       }
@@ -755,17 +754,17 @@ export class DecorSystem {
       },
     });
     // Koleksi Mas Pur: sit on the red chair, a daily chicken piece from the mini display
-    const chair = V(-6.95, 0.45, -17.05);
+    const chair = V(-14.25, 0.45, -18.38);
     I.add({
       id: 'decor_kursi',
       label: 'a_sitChair',
       icon: '🪑',
-      pos: V(-7.5, 0, -17.05),
+      pos: V(-14.25, 0, -17.8),
       r: 0.8,
       yTol: 0.6,
       enabled: on('kursiMerah'),
       act: () => {
-        ctx.cat.sleepAt(chair, -Math.PI / 2);
+        ctx.cat.sleepAt(chair, 0);
         happy(1.5);
         ctx.ui.toast('🪑 ' + L({ id: 'Duduk santai kayak pelanggan Mas Pur!', en: "Chilling like a Mas Pur regular!" }));
       },

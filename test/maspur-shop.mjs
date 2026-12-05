@@ -164,7 +164,7 @@ for (const [id, price] of DEC) {
   const r = await h.ev((id) => { const c = window.__cat; const a = c.save.coins; const ok = c.decor.buy(id); return { ok, d: a - c.save.coins, own: !!c.save.decor[id] }; }, id);
   check(`decor ${id}: bought for ${price}`, r.ok && r.d === price && r.own, JSON.stringify(r));
 }
-const DCAM = { kursiMerah: [[-9.4, 1.7, -16.0], [-6.95, 0.4, -17.05]], lampuGantung: [[-15.0, 1.8, -15.0], [-17.6, 2.0, -16.6]], etalaseMini: [[-18.6, 1.7, -15.6], [-21.2, 0.6, -16.6]], papanMasPur: [[-9.6, 1.9, -16.6], [-6.35, 2.0, -17.8]] };
+const DCAM = { kursiMerah: [[-13.7, 1.6, -15.9], [-14.25, 0.5, -18.4]], lampuGantung: [[-15.0, 1.8, -15.0], [-17.6, 2.0, -16.6]], etalaseMini: [[-18.6, 1.7, -15.6], [-21.2, 0.6, -16.6]], papanMasPur: [[-13.9, 1.8, -15.6], [-14.25, 1.6, -18.8]] };
 await h.ev(() => { document.getElementById('toasts')?.replaceChildren(); });
 for (const [id] of DEC) {
   const [cp, lk] = DCAM[id];
