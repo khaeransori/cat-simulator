@@ -156,6 +156,8 @@ export class Resto {
   custUntil = 0;
   /** chance a begged customer shares (tests may set 1) */
   begChance = 0.5;
+  /** chance a paying customer eats in (tests may set 1) */
+  seatChance = 0.62;
   /** chicken pieces on the counter tray (3) and on the kitchen cooling tray (6) */
   counterPieces: THREE.Mesh[] = [];
   trayPieces: THREE.Mesh[] = [];
@@ -1104,7 +1106,7 @@ export class Resto {
     }
     this.wait(c, 3, () => {
       if (c.st !== 'pay') return;
-      const ch = Math.random() < 0.62 ? this.freeChair() : null;
+      const ch = Math.random() < this.seatChance ? this.freeChair() : null;
       const F = this.F;
       if (ch) {
         this.used.add(ch.k);
