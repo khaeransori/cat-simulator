@@ -55,6 +55,14 @@ export function buildBadges(): Badge[] {
     { id: 'ninja3', icon: '🥷', name: P('Ninja Malam', 'Night Ninja'), desc: P('Mengendap di belakang Pak Hansip pada 3 malam', 'Sneak up behind the night guard on 3 nights'), coins: 25, done: () => (ctx.save.ronda?.ninja || 0) >= 3, prog: () => [Math.min(3, ctx.save.ronda?.ninja || 0), 3] },
     { id: 'nasgor3', icon: '🍳', name: P('Pelanggan Setia', 'Regular Customer'), desc: P('Dapat telur dadar dari Pak Darto pada 3 malam', 'Get omelette from Darto on 3 nights'), coins: 20, done: () => (ctx.save.nasgor?.n || 0) >= 3, prog: () => [Math.min(3, ctx.save.nasgor?.n || 0), 3] },
     { id: 'karyo3', icon: '🎣', name: P('Juara Sungai', 'River Champ'), desc: P('Tunjukin ikan pesanan Pak Karyo pada 3 hari', "Show Karyo the fish he wished for on 3 days"), coins: 25, done: () => (ctx.save.karyo?.n || 0) >= 3, prog: () => [Math.min(3, ctx.save.karyo?.n || 0), 3] },
+    // Ayam Goreng Mas Pur (game/maspur/shop.ts)
+    { id: 'mpSetia', icon: '🍗', name: P('Pelanggan Setia Mas Pur', 'Mas Pur Regular'), desc: P('Coba semua 4 menu Mas Pur', 'Try all 4 Mas Pur dishes'), coins: 20, done: () => mpMenu() >= 4, prog: () => [mpMenu(), 4] },
+    { id: 'mpSultan', icon: '👑', name: P('Sultan Ayam', 'Chicken Sultan'), desc: P('Belanja 5.000 🐟 di Mas Pur', 'Spend 5,000 🐟 at Mas Pur'), coins: 50, done: () => mpSpent() >= 5000, prog: () => [Math.min(5000, mpSpent()), 5000] },
+    { id: 'mpDermawan', icon: '🧋', name: P('Kucing Dermawan', 'Generous Cat'), desc: P('Traktir pelanggan Mas Pur 3 kali', 'Treat the Mas Pur customers 3 times'), coins: 25, done: () => (ctx.save.maspur?.traktir || 0) >= 3, prog: () => [Math.min(3, ctx.save.maspur?.traktir || 0), 3] },
+    { id: 'mpRenov1', icon: '🎨', name: P('Investor Kecil', 'Little Investor'), desc: P('Renovasi 1: cat baru restoran Mas Pur', 'Renovation 1: repaint Mas Pur'), coins: 30, done: () => mpRenov() >= 1 },
+    { id: 'mpRenov2', icon: '⛱️', name: P('Juragan Teras', 'Terrace Boss'), desc: P('Renovasi 2: teras outdoor', 'Renovation 2: outdoor terrace'), coins: 40, done: () => mpRenov() >= 2, prog: () => [Math.min(2, mpRenov()), 2] },
+    { id: 'mpRenov3', icon: '🏢', name: P('Bos Lantai Dua', 'Second Floor Boss'), desc: P('Renovasi 3: lantai 2 + balkon', 'Renovation 3: second floor + balcony'), coins: 60, done: () => mpRenov() >= 3, prog: () => [Math.min(3, mpRenov()), 3] },
+    { id: 'mpRenov4', icon: '🛒', name: P('Raja Waralaba', 'Franchise King'), desc: P('Renovasi 4: gerobak Mas Pur keliling', 'Renovation 4: the Mas Pur cart'), coins: 100, big: true, done: () => mpRenov() >= 4, prog: () => [Math.min(4, mpRenov()), 4] },
     { id: 'firstMischief', icon: '😼', name: P('Mulai Nakal', 'First Mischief'), desc: P('Lakukan kenakalan pertama', 'Do your first mischief'), coins: 5, done: () => MISCHIEF.some((m) => done(m.id)) },
   );
   for (const a of AREAS()) {
@@ -71,6 +79,9 @@ export function buildBadges(): Badge[] {
   );
   return B;
 }
+const mpMenu = () => { const m = ctx.save.maspur?.menu; return m ? (['sayap', 'paha', 'dada', 'paket'] as const).filter((k) => (m[k] || 0) > 0).length : 0; };
+const mpSpent = () => ctx.save.maspur?.spent || 0;
+const mpRenov = () => ctx.save.maspur?.renov || 0;
 const sumMischief = () => Object.values(ctx.save.mischief).reduce((a: number, n) => a + (n as number), 0) as number;
 
 export class Album {
