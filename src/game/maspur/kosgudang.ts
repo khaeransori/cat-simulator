@@ -889,6 +889,7 @@ export class Mouse {
   speed = 1;
   touches = 0;
   constructor(public id: string, public pts: THREE.Vector3[], public holes: { gate: number; p: THREE.Vector3 }[]) {
+    this.model.root.scale.setScalar(1.35); // readable on a phone next to the cat
     ctx.scene.add(this.model.root);
     this.reset();
   }

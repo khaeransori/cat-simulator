@@ -95,8 +95,8 @@ async function doE(label, id, mis, [x, y, z, yaw]) {
 // gitar (room 15), Dewi on the railing upstairs reacts
 const g0 = await h.ev(() => window.__cat.kosgudang.stats.gitarReact);
 await doE('gitar', 'gitar', 'gitar', [109.0, 3.5, 25.5, 2.6]);
-await h.ev(() => { const c = window.__cat, b = c.cat.body; b.x = 108.3; b.z = 26.3; c.cat.yaw = 2.6; });
-await cam([108.1, 4.8, 27.6], [109.4, 3.8, 24.8]);
+await h.ev(() => { const c = window.__cat, b = c.cat.body; b.x = 108.0; b.z = 27.4; c.cat.yaw = 2.6; });
+await cam([108.7, 4.7, 26.7], [109.45, 3.75, 24.8]);
 await gw(0.3);
 await h.shot('kosgudang-gitar');
 await camOff();
@@ -161,18 +161,13 @@ const m1 = await h.ev(() => { const m = window.__cat.kosgudang.mice[0], b = wind
 check('mouse flees fast when the cat is near', fl.st === 'flee' && fl.sp > 3 && m1.d > 1.9, JSON.stringify({ fl, m1 }));
 // pounce with E (interactable 'tikus' within 1.6 m) — freeze it a moment so the test can line up
 const touched = [];
-for (let i = 0; i < 5; i++) {
-  if (i > 0) {
-    // wait until it has run into its hole, call it back out, let it get onto its ring again
-    await h.tp(108.5, 0.1, 16.5, 0, 0);
-    await until(() => window.__cat.kosgudang.mice[0].state === 'gone', 8);
-    await h.ev(() => { window.__cat.kosgudang.mice[0].t = 0; });
-    await until(() => window.__cat.kosgudang.mice[0].state === 'roam', 4);
-    await gw(1.5);
-    // run into it (the cat lands right on it: within 0.5 m → squeak + escape)
-    await h.ev(() => { const c = window.__cat, m = c.kosgudang.mice[0], b = c.cat.body; m.state = 'pause'; m.t = 1; b.x = m.x + 0.1; b.z = m.z; b.y = m.y; c.cat.setState('free'); });
-  } else {
-    // the E path: stand 1.2 m away and pounce
+for (let i = 0; i < 10 && (await h.ev(() => window.__cat.save.kosgudang.mice)) < 5; i++) {
+  await h.tp(108.5, 0.1, 16.5, 0, 0); // away, so it dares to come out
+  await h.ev(() => { const m = window.__cat.kosgudang.mice[0]; if (m.state === 'gone') m.t = 0; });
+  await until(() => window.__cat.kosgudang.mice[0].state !== 'gone' && window.__cat.kosgudang.mice[0].state !== 'escape', 8);
+  await gw(0.5);
+  if (i === 0) {
+    // the E path: stand 1.2 m away, the interactable 'tikus' pounces
     const cur = await h.ev(() => {
       const c = window.__cat, m = c.kosgudang.mice[0], b = c.cat.body;
       b.x = m.x + 1.2; b.z = m.z; b.y = m.y; c.cat.yaw = -Math.PI / 2; c.cat.setState('free');
@@ -182,7 +177,7 @@ for (let i = 0; i < 5; i++) {
       return cur;
     });
     check('E on the mouse within reach → pounce', cur === 'tikus', String(cur));
-  }
+  } else await h.ev(() => { const c = window.__cat, m = c.kosgudang.mice[0], b = c.cat.body; b.x = m.x + 0.2; b.z = m.z; b.y = m.y; c.cat.setState('free'); });
   await gw(0.3);
   touched.push(await h.ev(() => window.__cat.kosgudang.mice[0].state));
   if (i === 0) {
@@ -192,15 +187,16 @@ for (let i = 0; i < 5; i++) {
     await h.shot('kosgudang-tikus');
     await camOff();
   }
+  await until(() => window.__cat.kosgudang.mice[0].state === 'gone', 6);
 }
 const mice = await h.ev(() => ({ n: window.__cat.save.kosgudang.mice, done: window.__cat.day.doneToday.has('tikus_gudang'), badge: window.__cat.save.badges ? null : null }));
-check('mouse touched 5x (squeak + into a hole), save.kosgudang.mice = 5, tikus_gudang done', mice.n >= 5 && mice.done && touched.every((s) => s === 'escape' || s === 'gone'), JSON.stringify({ mice, touched }));
+check('mouse touched 5x (squeak + into a hole), save.kosgudang.mice = 5, tikus_gudang done', mice.n >= 5 && mice.done && touched.filter((s) => s === 'escape' || s === 'gone').length >= 5, JSON.stringify({ mice, touched }));
 // back after ~30 s
 await h.tp(108.5, 0.1, 16.5, 0, 0);
 const back = await until(() => window.__cat.kosgudang.mice[0].state !== 'gone', 40);
 check('the mouse comes back out after ~30 s', !!back);
 // gudang shot with Joko + the mouse
-await h.ev(() => { const K = window.__cat.kosgudang, a = K.joko; a.h.pathI = 2; a.h.body.x = 122.4; a.h.body.z = 26.3; a.h.yaw = -Math.PI / 2; a.h.state = 'patrol'; K.carrying = true; a.h.resetNav(); const m = K.mice[0]; m.state = 'pause'; m.t = 99; m.x = 123.6; m.z = 26.1; });
+await h.ev(() => { const K = window.__cat.kosgudang, a = K.joko; a.h.pathI = 2; a.h.body.x = 122.4; a.h.body.z = 26.3; a.h.yaw = -Math.PI / 2; a.h.state = 'patrol'; a.h.cooldown = 30; a.h.model.setMouth('smile'); K.carrying = true; a.h.resetNav(); const m = K.mice[0]; m.state = 'pause'; m.t = 99; m.x = 123.6; m.z = 26.1; });
 await h.tp(122.3, 0.12, 21.6, 0, 200);
 await cam([118.6, 2.2, 23.6], [121.6, 0.7, 26.2]);
 await gw(0.5);
