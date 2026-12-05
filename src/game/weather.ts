@@ -255,7 +255,7 @@ export class WeatherSystem {
     this.setWet(0);
     this.wetToast = false;
     // adults: umbrellas + slower in the rain; at night Bu Siti is asleep and everyone hears/sees less
-    const umb: Record<string, number> = { siti: 0xff7043, ujang: 0x1e88e5, tini: 0xfdd835, satpam: 0x455a64, buwarung: 0x43a047, mandor: 0xff8f00, dodi: 0x8e24aa, bayu: 0xc62828, hansip: 0x33691e, darto: 0x5d4037, karyo: 0x00897b };
+    const umb: Record<string, number> = { siti: 0xff7043, ujang: 0x1e88e5, tini: 0xfdd835, satpam: 0x455a64, buwarung: 0x43a047, mandor: 0xff8f00, dodi: 0x8e24aa, bayu: 0xc62828, hansip: 0x33691e, darto: 0x5d4037, karyo: 0x00897b, mp_c1: 0xe53935, mp_c2: 0x1e88e5, mp_c3: 0xfdd835, mp_c4: 0x8e24aa, mp_c5: 0x43a047, mp_c6: 0xff7043, mp_c7: 0x00897b };
     for (const h of ctx.npcs as Human[]) {
       if (!this.baseSpeed.has(h)) {
         this.baseSpeed.set(h, h.speed);
@@ -269,6 +269,8 @@ export class WeatherSystem {
       h.model.setUmbrella(rain, umb[h.name]);
       if (h.name === 'siti' || h.name === 'dodi' || h.name === 'bayu' || h.name === 'karyo') h.active = !night; // Mas Dodi sells balloons / Mas Bayu delivers in daylight only
       if (h.name === 'hansip' || h.name === 'darto') h.active = night; // ronda + nasi goreng keliling: nights only
+      if (h.name === 'maspur' || h.name === 'koki') h.active = true; // Ayam Goreng Mas Pur is open day, rain and night (game/maspur/resto.ts)
+      // mp_c1..mp_c7 (customers) + mp_ojol: game/maspur/resto.ts switches them on/off itself (fewer at night)
     }
     ctx.day?.mama.model.setUmbrella(rain, 0xf06292);
     // kids stay home when it rains or at night (no ball game)

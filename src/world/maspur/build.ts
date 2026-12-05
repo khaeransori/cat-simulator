@@ -317,7 +317,9 @@ export function buildMasPur(scene: THREE.Scene): RestoOut {
     b.wire([x0 + 0.05, 2.5, 29.0], [x1 - 0.05, 2.5, 29.0], 0.12, 0xcfcfcf, 4, 0.015);
     for (const [x, c] of [[113.6, 0xe53935], [114.2, 0xfdd835], [114.9, 0x1e88e5], [115.5, 0xffffff]] as [number, number][]) b.bx(0.38, 0.5, 0.02, x, 1.92, 29.0, c, { wob: 0.05 });
     // tong sampah, kardus, ember, kursi bekas, pot
-    b.cyl(0.32, 0.27, 0.85, x0 + 0.45, 0.06, 21.6, 0x2e7d32, 9, { col: true } as any); b.cyl(0.34, 0.34, 0.08, x0 + 0.45, 0.91, 21.6, 0x1b5e20, 9);
+    // the green bin is its own mesh (local origin = bottom centre) so game/maspur/resto.ts can knock it over; lid separate
+    { const tb = new B(), tl = new B(); tb.cyl(0.32, 0.27, 0.85, 0, 0, 0, 0x2e7d32, 9); tl.cyl(0.34, 0.34, 0.08, 0, 0, 0, 0x1b5e20, 9); tl.bx(0.14, 0.04, 0.05, 0, 0.08, 0, 0x1b5e20);
+      const gt = tb.build(MAT, SIGN_MAT), gl = tl.build(MAT, SIGN_MAT); gt.name = 'tongLorong'; gl.name = 'tongLorongLid'; gt.position.set(x0 + 0.45, 0.06, 21.6); gl.position.set(x0 + 0.45, 0.91, 21.6); group.add(gt, gl); }
     b.bx(0.7, 0.5, 0.55, x1 - 0.7, 0.06, 23.8, 0xc29a62, { bev: 0.02, ry: 0.2, col: true }); b.bx(0.5, 0.4, 0.45, x1 - 0.7, 0.56, 23.7, 0xb8905a, { bev: 0.02, ry: -0.15 });
     b.cyl(0.18, 0.14, 0.3, x0 + 0.4, 0.06, 26.4, 0x1e88e5, 8);
     b.bx(0.8, 0.45, 0.5, x0 + 0.5, 0.06, 30.4, 0xc29a62, { bev: 0.02, ry: 0.4 });
