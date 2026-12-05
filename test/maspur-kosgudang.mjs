@@ -7,6 +7,8 @@ import { start, check } from './lib.mjs';
 const h = await start({ viewport: { width: 1000, height: 560 } });
 await h.play();
 const p = h.page;
+// any game dialog (quest / reward popups) pauses the world: close it before every teleport
+{ const tp0 = h.tp.bind(h); h.tp = async (...a) => { await h.dialogs(4); return tp0(...a); }; }
 await h.ev(() => { const c = window.__cat; c.save.settings.weather = 'cerah'; c.timeScale = 3; c.day.timeLeft = 1e6; c.day.weather = 'cerah'; c.day.resetWorld(); c.weatherSys.apply('cerah'); c.day.timeLeft = 1e6; });
 const gw = async (sec) => { const t0 = await h.ev(() => window.__cat.time); await p.waitForFunction(([t0, s]) => window.__cat.time - t0 >= s, [t0, sec], { timeout: 180000 }); };
 /** wait (game time) until fn() is truthy, up to maxSec; returns the last value */
@@ -72,7 +74,7 @@ await h.ev(() => {
 await gw(1.5);
 const sitting = await h.ev(() => { const K = window.__cat.kosgudang; return { ayu: K.ayu.act, dewi: K.dewi.act, phone: K.phones[0].visible }; });
 check('Ayu sits on the teras chair with her phone, Dewi leans on the railing', sitting.ayu === 'sit' && sitting.phone && sitting.dewi === 'lean', JSON.stringify(sitting));
-await cam([109.0, 2.6, 17.4], [110.8, 1.8, 23.0]);
+await cam([114.6, 3.4, 17.6], [110.4, 2.2, 23.2]);
 await gw(0.6);
 await h.shot('kosgudang-teras');
 await camOff();
@@ -93,9 +95,9 @@ async function doE(label, id, mis, [x, y, z, yaw]) {
 // gitar (room 15), Dewi on the railing upstairs reacts
 const g0 = await h.ev(() => window.__cat.kosgudang.stats.gitarReact);
 await doE('gitar', 'gitar', 'gitar', [109.0, 3.5, 25.5, 2.6]);
-await gw(0.25);
-await cam([108.0, 5.0, 26.5], [109.4, 3.7, 24.9]);
-await gw(0.2);
+await h.ev(() => { const c = window.__cat, b = c.cat.body; b.x = 108.3; b.z = 26.3; c.cat.yaw = 2.6; });
+await cam([108.1, 4.8, 27.6], [109.4, 3.8, 24.8]);
+await gw(0.3);
 await h.shot('kosgudang-gitar');
 await camOff();
 await gw(1.2);
@@ -122,14 +124,14 @@ check('Dewi shoos the cat gently out of room 16 (no chase)', !!shoo16 && (await 
 await h.ev(() => { const a = window.__cat.kosgudang.ayu; const s = a.stops[0]; a.h.pathI = 0; a.h.body.x = s.p.x; a.h.body.y = s.p.y; a.h.body.z = s.p.z; a.h.state = 'wait'; a.h.waitT = 30; a.h.stateT = 0; a.h.resetNav(); });
 const nap0 = await h.ev(() => ({ ...window.__cat.save.kosgudang }));
 const sh0 = await h.ev(() => window.__cat.kosgudang.stats.shoos);
-await doE('kasur_kos (room 13)', 'kasur_k13', 'kasur_kos', [111.6, 0.3, 28.2, 0.2]);
+await doE('kasur_kos (room 13)', 'kasur_k13', 'kasur_kos', [111.6, 0.3, 28.5, 0.2]);
 const nap1 = await h.ev(() => ({ ...window.__cat.save.kosgudang }));
 check('kasur_kos: save.kosgudang.nap++ and napDays counted once per day', nap1.nap === nap0.nap + 1 && nap1.napDays === nap0.napDays + 1 && nap1.lastNapDay > 0, JSON.stringify(nap1));
 const out13 = await until(() => { const b = window.__cat.cat.body; return b.z < 24.2 && window.__cat.cat.state !== 'sleep'; }, 12);
 const sh1 = await h.ev(() => window.__cat.kosgudang.stats.shoos);
 check('Ayu: "Iiih kucing! Kasurku!" + gentle shoo out of room 13', !!out13 && sh1 > sh0);
 // the other beds are nap spots too (all four open rooms)
-for (const [id, pos] of [['kasur_k11', [105.4, 0.3, 28.2, -0.2]], ['kasur_k15', [107.5, 3.5, 28.6, 0]], ['kasur_k16', [111.6, 3.5, 28.3, 0.2]]]) {
+for (const [id, pos] of [['kasur_k11', [105.4, 0.3, 28.5, -0.2]], ['kasur_k15', [107.6, 3.5, 28.5, 0]], ['kasur_k16', [111.6, 3.5, 28.5, 0.2]]]) {
   const cur = await h.tp(...pos, 600);
   check(`nap spot ${id} reachable`, cur === id, String(cur));
 }
@@ -141,6 +143,7 @@ await gw(0.8);
 const kg = await h.ev(() => ({ g: window.__cat.kosgudang.stats.karungGrumble, rice: window.__cat.kosgudang.rice.visible, st: window.__cat.kosgudang.joko.h.state }));
 check('karung: rice spills (pile visible) + Joko grumbles', kg.rice && kg.g > kg0, JSON.stringify(kg));
 await wake();
+await h.ev(() => { const j = window.__cat.kosgudang.joko.h; j.state = 'wait'; j.cooldown = 30; j.pathI = 6; j.body.x = 114.75; j.body.z = 20.6; j.resetNav(); });
 await h.tp(121.5, 0.12, 20.5, 0, 300);
 await cam([121.2, 2.4, 21.2], [119.6, 0.4, 24.0]);
 await gw(0.8);
@@ -158,6 +161,7 @@ check('mouse flees fast when the cat is near', fl.st === 'flee' && fl.sp > 3 && 
 // pounce with E (interactable 'tikus' within 1.6 m) — freeze it a moment so the test can line up
 const touched = [];
 for (let i = 0; i < 5; i++) {
+  await h.tp(108.5, 0.1, 16.5, 0, 0); // away, so it dares to come out
   await h.ev(() => { const m = window.__cat.kosgudang.mice[0]; if (m.state === 'gone') { m.t = 0; } });
   await until(() => { const m = window.__cat.kosgudang.mice[0]; return m.state !== 'gone'; }, 4);
   if (i === 0) {
@@ -176,6 +180,7 @@ for (let i = 0; i < 5; i++) {
     await h.ev(() => { const c = window.__cat, m = c.kosgudang.mice[0], b = c.cat.body; b.x = m.x + 0.2; b.z = m.z; b.y = m.y; c.cat.setState('free'); });
   }
   await gw(0.3);
+  await h.dialogs(4);
   touched.push(await h.ev(() => window.__cat.kosgudang.mice[0].state));
   if (i === 0) {
     await h.tp(122.0, 0.12, 27.6, Math.PI / 2, 0);
@@ -194,10 +199,10 @@ await h.tp(108.5, 0.1, 16.5, 0, 0);
 const back = await until(() => window.__cat.kosgudang.mice[0].state !== 'gone', 40);
 check('the mouse comes back out after ~30 s', !!back);
 // gudang shot with Joko + the mouse
-await h.ev(() => { const K = window.__cat.kosgudang, a = K.joko; a.h.pathI = 1; a.h.body.x = 121.0; a.h.body.z = 26.4; a.h.state = 'patrol'; K.carrying = true; a.h.resetNav(); const m = K.mice[0]; m.state = 'pause'; m.t = 99; m.x = 123.6; m.z = 26.1; });
+await h.ev(() => { const K = window.__cat.kosgudang, a = K.joko; a.h.pathI = 2; a.h.body.x = 122.4; a.h.body.z = 26.3; a.h.yaw = -Math.PI / 2; a.h.state = 'patrol'; K.carrying = true; a.h.resetNav(); const m = K.mice[0]; m.state = 'pause'; m.t = 99; m.x = 123.6; m.z = 26.1; });
 await h.tp(122.3, 0.12, 21.6, 0, 200);
-await cam([124.6, 2.3, 22.0], [121.8, 0.6, 26.4]);
-await gw(0.8);
+await cam([118.6, 2.2, 23.6], [121.6, 0.7, 26.2]);
+await gw(0.5);
 await h.shot('kosgudang-gudang');
 await camOff();
 const jw = await h.ev(() => ({ pose: window.__cat.kosgudang.joko.h.walkPose, sack: window.__cat.kosgudang.sackObj.visible }));
@@ -209,8 +214,9 @@ const badges = await h.ev(() => { const c = window.__cat; const s = JSON.stringi
 check('stickers Anak Kos + Pemburu Tikus earned', badges.every(Boolean), JSON.stringify({ badges, keys: alb.keys }));
 
 // ---------- hideout: the box in room 16 ----------
-await h.ev(() => { const c = window.__cat; c.day.doneToday.clear(); });
-const hb = await h.tp(111.35, 3.5, 27.3, Math.PI / 2, 600);
+await gw(3);
+await h.dialogs();
+const hb = await h.tp(111.35, 3.5, 27.3, Math.PI / 2, 900);
 await h.key('KeyE', 600);
 const hid = await h.ev(() => { const c = window.__cat, b = c.cat.body; const j = c.npcs.find((n) => n.name === 'joko'); const d = c.kosgudang.dewi.h; return { hidden: c.catHidden(), see: [j, d].map((n) => n.canSee(b.x, b.y, b.z)), st: c.cat.state }; });
 check('room 16 box: hide → ctx.catHidden() and canSee false', hb === 'kardus_kos' && hid.hidden && hid.see.every((s) => !s), JSON.stringify({ hb, hid }));
@@ -254,7 +260,7 @@ await camOff();
 // night mischief still works (no worker): karung, kasur_kos, tikus
 await doE('night karung', 'karung', 'karung', [119.1, 0.12, 22.8, 0]);
 await wake();
-await doE('night kasur_kos', 'kasur_k15', 'kasur_kos', [107.5, 3.5, 28.6, 0]);
+await doE('night kasur_kos', 'kasur_k15', 'kasur_kos', [107.6, 3.5, 28.5, 0]);
 await wake();
 await h.ev(() => { const c = window.__cat, m = c.kosgudang.mice[0], b = c.cat.body; m.state = 'roam'; b.x = m.x + 0.2; b.z = m.z; b.y = m.y; c.cat.setState('free'); });
 const ntk = await until(() => window.__cat.day.doneToday.has('tikus_gudang'), 3);

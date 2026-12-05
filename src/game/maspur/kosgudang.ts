@@ -55,6 +55,8 @@ const AREA_C = V(116, 0, 25);
 const LINES = {
   ayu: [P('Duh, tugas kuliah numpuk...', 'Ugh, so much homework...'), P('Jemurannya udah kering belum, ya?', 'Is the laundry dry yet?'), P('Hmm hmm~', 'Hmm hmm~')],
   dewi: [P('Anginnya enak di atas sini.', 'The breeze is nice up here.'), P('Ayam goreng Mas Pur wangi banget...', "Mas Pur's fried chicken smells so good..."), P('Besok kuis, harus belajar.', 'Quiz tomorrow, gotta study.')],
+  nightAyu: [P('Hoaam... ngantuk, tapi tugas belum selesai.', 'Yawn... sleepy, but my homework is not done.'), P('Lampu kamar terang, enak buat belajar.', 'Nice bright room for studying.')],
+  nightDewi: [P('Video call sama Ibu dulu, ah.', 'Video call with Mom first.'), P('Hmm, jam segini masih ada ayam goreng nggak, ya?', 'Hmm, any fried chicken left at this hour?')],
   joko: [P('Satu karung lagi... hup!', 'One more sack... hup!'), P('Berasnya berat, euy.', 'This rice is heavy.'), P('Ayo, ayo, angkut!', 'Come on, load it up!')],
   kasur: [P('Iiih kucing! Kasurku!', 'Eeek, kitty! My bed!')],
   rias: [P('Iiih kucing! Bedakku!', 'Eeek, kitty! My powder!'), P('Yah, kosmetikku jatuh semua!', 'Oh no, my make-up fell over!')],
@@ -249,12 +251,6 @@ export class KosGudang {
     // hidden in the box: nobody can see the cat (npc.ts canSee asks ctx.catHidden)
     const prevHidden = ctx.catHidden;
     ctx.catHidden = () => !!prevHidden?.() || this.inBox();
-    // meow near a resident: "Pus, sini, pus!" (after main.ts' own meow reactions)
-    const prevMeow = ctx.onMeow;
-    ctx.onMeow = () => {
-      prevMeow?.();
-      this.onMeow();
-    };
     this.reset();
   }
 
@@ -362,7 +358,7 @@ export class KosGudang {
     const lit: THREE.BufferGeometry[] = [], pool: THREE.BufferGeometry[] = [];
     const zw = 22.6 + 1.4;
     for (const [dx, y] of [[105.7, F1], [111.3, F1], [108.5, F2], [111.3, F2]]) {
-      lit.push(new THREE.PlaneGeometry(0.56, 0.76).rotateY(Math.PI).translate(dx + 0.95, y + 1.4, zw - 0.03));
+      lit.push(new THREE.PlaneGeometry(0.56, 0.76).rotateY(Math.PI).translate(dx + 0.95, y + 1.4, zw - 0.047));
       lit.push(new THREE.BoxGeometry(1.2, 0.05, 0.12).translate(dx, y + 2.8, 27.5));
       pool.push(new THREE.PlaneGeometry(2.3, 2.3).rotateX(-Math.PI / 2).translate(dx, y + 0.03, 27.2));
       pool.push(new THREE.PlaneGeometry(1.5, 1.5).rotateX(-Math.PI / 2).translate(dx, y + 0.025, 23.3));
@@ -391,7 +387,7 @@ export class KosGudang {
     const I = ctx.interact;
     const free = () => !ctx.cat.carrying && ctx.cat.state === 'free';
     for (const bed of BEDS)
-      I.add({ id: 'kasur_' + bed.id, mischief: 'kasur_kos', label: 'a_sleep', icon: '💤', pos: bed.p, r: 1.25, yTol: 0.6, enabled: () => free(), act: () => this.nap(bed) });
+      I.add({ id: 'kasur_' + bed.id, mischief: 'kasur_kos', label: 'a_sleep', icon: '💤', pos: bed.p, r: 1.4, yTol: 0.6, enabled: () => free(), act: () => this.nap(bed) });
     I.add({ id: 'gitar', mischief: 'gitar', label: 'a_strum', icon: '🎸', pos: V(GUITAR.x - 0.15, F2 + 0.3, GUITAR.z + 0.2), r: 1.0, yTol: 0.6, enabled: () => free() && this.strumT <= 0, act: () => this.strum() });
     I.add({ id: 'kosmetik', mischief: 'kosmetik', label: 'a_push', icon: '💄', pos: V(RIAS.x + 0.3, RIAS.y, RIAS.z), r: 0.9, yTol: 0.8, enabled: () => free() && this.cosmT <= 0, act: () => this.knockCosm() });
     I.add({ id: 'karung', mischief: 'karung', label: 'a_scratch', icon: '🌾', pos: SACK_TEAR, r: 1.2, yTol: 1.1, enabled: () => free() && this.torn <= 0, act: () => this.clawSack() });
@@ -654,6 +650,8 @@ export class KosGudang {
   private applyWeather(k: string) {
     this.weatherK = k;
     const night = k === 'malam';
+    this.ayu.h.idleLines = night ? LINES.nightAyu : LINES.ayu;
+    this.dewi.h.idleLines = night ? LINES.nightDewi : LINES.dewi;
     for (const a of [this.ayu, this.dewi, this.joko]) {
       a.use(night && a.night.length ? a.night : k === 'hujan' && a.rain ? a.rain : a.day);
       const h = a.h;
@@ -677,7 +675,18 @@ export class KosGudang {
   }
 
   // ------------------------------------------------------------------ update
+  /** meow near a resident: "Pus, sini, pus!" — wraps main.ts' ctx.onMeow (assigned after we are built) */
+  private meowHook: (() => void) | null = null;
+
   update(dt: number) {
+    if (ctx.onMeow !== this.meowHook) {
+      const prev = ctx.onMeow;
+      this.meowHook = () => {
+        prev?.();
+        this.onMeow();
+      };
+      ctx.onMeow = this.meowHook;
+    }
     if (ctx.weather && ctx.weather !== this.weatherK) this.applyWeather(ctx.weather);
     const cb = ctx.cat.body;
     const far = Math.hypot(cb.x - AREA_C.x, cb.z - AREA_C.z) > 45;
