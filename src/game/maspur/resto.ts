@@ -262,7 +262,7 @@ export class Resto {
     // the counter top slab (1.06) is standable
     col(109.1, F, 39.4, 122.4, 1.06, 40.4);
     // the glass display is solid; staff look through it (staffSees)
-    this.glassCol = col(110, F, 39.55, 117.2, 1.6, 40.25);
+    this.glassCol = col(110, F, 39.55, 117.2, 1.6, 40.25, true); // cam: the kitchen view never ends up behind the glass
     // kerupuk tin on the dining side of the counter: hop on it, then up onto the counter
     {
       const t = tinMesh(0.47);
