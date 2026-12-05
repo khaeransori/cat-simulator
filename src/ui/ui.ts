@@ -90,6 +90,10 @@ const ICON: Record<string, string> = {
   'head:topiKardus': '📦',
   'head:senterKepala': '🔦',
   'head:caping': '👒',
+  'head:topiKoki': '👨‍🍳',
+  'head:bandanaAyam': '🍗',
+  'neck:celemek': '🍳',
+  'back:kostumAyam': '🍖',
 };
 
 type Line = { who: string; text: string; face: Face };

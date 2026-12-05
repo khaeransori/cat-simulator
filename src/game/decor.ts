@@ -42,6 +42,11 @@ export const DECOR: DecorDef[] = [
   { id: 'bendera', icon: '🎉', name: P('Bendera pesta', 'Party bunting'), desc: P('Hiasan segitiga warna-warni.', 'Colourful pennants on the wall.'), price: 30, pos: V(-13.0, 2.5, -18.8), cam: V(-13.0, 1.7, -14.6) },
   { id: 'balonRumah', icon: '🎈', name: P('Balon pesta', 'Party balloons'), desc: P('Tepuk, balonnya goyang!', 'Bat them and they bob!'), price: 35, pos: V(-17.0, 0.9, -18.25), cam: V(-15.2, 1.6, -15.3) },
   { id: 'kue', icon: '🎂', name: P('Kue ulang tahun', 'Birthday cake'), desc: P('Tiup lilinnya, hore!', 'Blow out the candles, hooray!'), price: 50, pos: V(-10.4, 0.45, -13.75), cam: V(-11.8, 1.5, -16.0) },
+  // Koleksi Mas Pur (weekly drop "Ayam Goreng Mas Pur")
+  { id: 'kursiMerah', icon: '🪑', name: P('Kursi plastik merah', 'Red plastic chair'), desc: P('Kursi warung Mas Pur. Lompat dan duduk!', "Mas Pur's diner chair. Hop up and sit!"), price: 400, pos: V(-6.95, 0, -17.05), cam: V(-9.4, 1.7, -16.0) },
+  { id: 'lampuGantung', icon: '🏮', name: P('Lampu gantung', 'Hanging lamp'), desc: P('Menyala hangat kalau malam.', 'Glows warm at night.'), price: 700, pos: V(-17.6, 2.2, -16.6), cam: V(-15.0, 1.8, -15.0) },
+  { id: 'etalaseMini', icon: '🍗', name: P('Etalase mini', 'Mini chicken display'), desc: P('Ada ayam goreng! Sepotong tiap hari.', 'Fried chicken inside! One piece a day.'), price: 1500, pos: V(-21.2, 0, -16.6), cam: V(-18.6, 1.7, -15.6) },
+  { id: 'papanMasPur', icon: '🪧', name: P('Papan "Mas Pur"', '"Mas Pur" sign'), desc: P('Papan nama warung favorit.', 'The favourite diner\'s sign board.'), price: 1000, pos: V(-6.35, 2.0, -17.8), cam: V(-9.6, 1.9, -16.6) },
 ];
 export const DECOR_BY: Record<string, DecorDef> = Object.fromEntries(DECOR.map((d) => [d.id, d]));
 
@@ -50,6 +55,9 @@ interface Part {
   cols: AABB[];
   objs: THREE.Object3D[]; // separate (animated / textured) parts
 }
+
+/** day number the mini chicken display was last eaten from (one piece a day) */
+let etalaseDay = -1;
 
 export function decorOwned(id: string) {
   return !!ctx.save.decor?.[id];
@@ -479,6 +487,95 @@ export class DecorSystem {
         }
         break;
       }
+      case 'kursiMerah': {
+        // Mas Pur's red plastic chair: one collider (seat 0.45) the cat jumps onto, backrest against the wall
+        const x = -6.95, z = -17.05, c = 0xd32f2f, c2 = 0xb71c1c;
+        S.box(x, 0.4, z, 0.46, 0.05, 0.46, c, { collide: false });
+        S.mm(x - 0.23, 0, z - 0.23, x + 0.23, 0.45, z + 0.23, 0, { visible: false });
+        for (const [dx, dz] of [[-0.19, -0.19], [0.19, -0.19], [-0.19, 0.19], [0.19, 0.19]]) S.box(x + dx, 0, z + dz, 0.05, 0.4, 0.05, c2, { collide: false });
+        S.mm(x + 0.19, 0.45, z - 0.23, x + 0.24, 0.95, z + 0.23, c, { collide: false });
+        S.mm(x + 0.2, 0.62, z - 0.16, x + 0.245, 0.7, z + 0.16, c2, { collide: false, jitter: 0 });
+        break;
+      }
+      case 'lampuGantung': {
+        // pendant lamp from the ceiling (house H 3.3): cord, red-yellow shade, bulb; a warm glow at night
+        const x = -17.6, z = -16.6;
+        S.box(x, 2.45, z, 0.02, 0.85, 0.02, 0x333333, { collide: false, jitter: 0 });
+        S.box(x, 2.3, z, 0.5, 0.16, 0.5, 0xd32f2f, { collide: false });
+        S.box(x, 2.44, z, 0.3, 0.06, 0.3, 0xffc107, { collide: false });
+        const bulb = mbox(0.16, 0.12, 0.16, new THREE.MeshBasicMaterial({ color: 0xfff2a8 }), x, 2.24, z);
+        objs.push(bulb);
+        const cv = document.createElement('canvas');
+        cv.width = cv.height = 64;
+        const g = cv.getContext('2d')!;
+        const gr = g.createRadialGradient(32, 32, 2, 32, 32, 30);
+        gr.addColorStop(0, 'rgba(255,214,120,0.8)');
+        gr.addColorStop(1, 'rgba(255,214,120,0)');
+        g.fillStyle = gr;
+        g.fillRect(0, 0, 64, 64);
+        const glow = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 2.6), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(cv), transparent: true, depthWrite: false }));
+        glow.rotation.x = -Math.PI / 2;
+        glow.position.set(x, 0.04, z);
+        glow.userData.nightOnly = true;
+        objs.push(glow);
+        const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glow.material.map, transparent: true, depthWrite: false, color: 0xffe0a0 }));
+        halo.scale.set(1.1, 1.1, 1);
+        halo.position.set(x, 2.2, z);
+        halo.userData.nightOnly = true;
+        objs.push(halo);
+        ctx.world.anim.push(() => {
+          const on = this.isShown('lampuGantung'), night = ctx.weather === 'malam';
+          glow.visible = halo.visible = on && night;
+        });
+        break;
+      }
+      case 'etalaseMini': {
+        // mini glass chicken display on a little wooden cabinet (top 0.9: a jump-up perch)
+        const x = -21.2, z = -16.6;
+        S.box(x, 0, z, 0.6, 0.5, 0.8, 0xb07a45, { top: 0xd7a868 });
+        S.box(x, 0.5, z, 0.62, 0.03, 0.82, 0xd32f2f, { collide: false, jitter: 0 });
+        S.mm(x - 0.3, 0, z - 0.4, x + 0.3, 0.9, z + 0.4, 0, { visible: false });
+        S.box(x, 0.88, z, 0.62, 0.04, 0.82, 0xffc107, { collide: false });
+        for (const [dx, dz] of [[-0.28, -0.38], [0.28, -0.38], [-0.28, 0.38], [0.28, 0.38]]) S.box(x + dx, 0.53, z + dz, 0.03, 0.35, 0.03, 0x37393d, { collide: false, jitter: 0 });
+        // chicken pieces on the tray
+        for (const [dx, dz, c] of [[-0.1, -0.2, 0xc77a24], [0.08, -0.05, 0xb8691c], [-0.06, 0.15, 0xd08830], [0.1, 0.24, 0xc77a24]] as [number, number, number][]) {
+          S.box(x + dx, 0.54, z + dz, 0.16, 0.09, 0.11, c, { collide: false });
+          S.box(x + dx + 0.03, 0.6, z + dz, 0.07, 0.04, 0.06, 0xa85c18, { collide: false });
+        }
+        const glass = mbox(0.56, 0.34, 0.76, new THREE.MeshLambertMaterial({ color: 0xcfefff, transparent: true, opacity: 0.35, depthWrite: false }), x, 0.71, z);
+        glass.renderOrder = 2;
+        objs.push(glass);
+        break;
+      }
+      case 'papanMasPur': {
+        // "MAS PUR" sign board on the east wall (faces -x, into the room), above the red chair
+        const x = -6.33, z = -17.8;
+        S.mm(x - 0.04, 1.68, z - 0.62, x, 2.32, z + 0.62, 0xffc107, { collide: false });
+        const c = document.createElement('canvas');
+        c.width = 256;
+        c.height = 128;
+        const g = c.getContext('2d')!;
+        g.fillStyle = '#d32f2f';
+        g.fillRect(0, 0, 256, 128);
+        g.strokeStyle = '#ffc107';
+        g.lineWidth = 8;
+        g.strokeRect(6, 6, 244, 116);
+        g.fillStyle = '#fff59d';
+        g.font = 'bold 52px DejaVu Sans, Arial, sans-serif';
+        g.textAlign = 'center';
+        g.textBaseline = 'middle';
+        g.fillText('MAS PUR', 128, 54);
+        g.fillStyle = '#ffffff';
+        g.font = 'bold 22px DejaVu Sans, Arial, sans-serif';
+        g.fillText('AYAM GORENG', 128, 98);
+        const tex = new THREE.CanvasTexture(c);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        const pl = new THREE.Mesh(new THREE.PlaneGeometry(1.14, 0.57), new THREE.MeshLambertMaterial({ map: tex }));
+        pl.position.set(x - 0.045, 2.0, z);
+        pl.rotation.y = -Math.PI / 2;
+        objs.push(pl);
+        break;
+      }
     }
   }
 
@@ -655,6 +752,44 @@ export class DecorSystem {
         ctx.cat.doAction('watch', 1.4, () => happy());
         sfx.plop();
         ctx.fx.glyph(tank.x, 1.15, tank.z, '○', '#d8f3ff', { vy: 0.5, life: 0.9, scale: 0.16, spread: 0.15 });
+      },
+    });
+    // Koleksi Mas Pur: sit on the red chair, a daily chicken piece from the mini display
+    const chair = V(-6.95, 0.45, -17.05);
+    I.add({
+      id: 'decor_kursi',
+      label: 'a_sitChair',
+      icon: '🪑',
+      pos: V(-7.5, 0, -17.05),
+      r: 0.8,
+      yTol: 0.6,
+      enabled: on('kursiMerah'),
+      act: () => {
+        ctx.cat.sleepAt(chair, -Math.PI / 2);
+        happy(1.5);
+        ctx.ui.toast('🪑 ' + L({ id: 'Duduk santai kayak pelanggan Mas Pur!', en: "Chilling like a Mas Pur regular!" }));
+      },
+    });
+    const eta = V(-21.2, 0, -16.6);
+    I.add({
+      id: 'decor_etalase',
+      label: 'a_eat',
+      icon: '🍗',
+      pos: V(-20.55, 0, -16.6),
+      r: 0.85,
+      yTol: 0.8,
+      enabled: () => on('etalaseMini')() && etalaseDay !== ctx.save.day,
+      act: () => {
+        etalaseDay = ctx.save.day;
+        face(eta);
+        sfx.eat();
+        ctx.quests.onEvent('eat');
+        ctx.cat.doAction('eat', 1.3, () => {
+          happy();
+          ctx.fx.hearts(ctx.cat.body.x, ctx.cat.body.y + 0.7, ctx.cat.body.z, 4);
+          sfx.purr();
+          ctx.ui.toast('🍗 ' + L({ id: 'Nyam! Ayam goreng dari etalase. Besok ada lagi!', en: 'Yum! Chicken from the display. More tomorrow!' }));
+        });
       },
     });
   }
