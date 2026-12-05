@@ -91,6 +91,9 @@ export class Day {
     ctx.ronda?.reset();
     ctx.nasgor?.reset();
     ctx.karyo?.reset();
+    ctx.resto?.reset();
+    ctx.kosgudang?.reset();
+    ctx.maspurShop?.reset();
     ctx.bubbles.clearAll();
     this.mama.active = false;
     this.doneToday = new Set();

@@ -10,7 +10,7 @@ const P = (id: string, en: string): Pair => ({ id, en });
 
 export interface MDef {
   id: string;
-  area: 'rumah' | 'taman' | 'jalan' | 'pasar' | 'atap' | 'sekolah' | 'warung' | 'sungai' | 'proyek' | 'ronda';
+  area: 'rumah' | 'taman' | 'jalan' | 'pasar' | 'atap' | 'sekolah' | 'warung' | 'sungai' | 'proyek' | 'ronda' | 'maspur';
   icon: string;
   name: Pair;
   noise: number;
@@ -65,10 +65,23 @@ export const MISCHIEF: MDef[] = [
   { id: 'tidur_ronda', area: 'ronda', icon: '💤', name: P('Tidur di pos ronda', 'Nap in the guard hut'), noise: 0 },
   { id: 'kerupuk_nasgor', area: 'ronda', icon: '🍘', name: P('Curi kerupuk nasi goreng', "Steal the fried-rice man's cracker"), noise: 0, rare: true },
   { id: 'ekskavator', area: 'proyek', icon: '🚜', name: P('Naik sendok ekskavator', 'Ride the excavator bucket'), noise: 0, rare: true },
+  // Ayam Goreng Mas Pur (outside the kompleks, across the main road): restaurant (game/maspur/resto.ts)
+  { id: 'cakar_kursi', area: 'maspur', icon: '🪑', name: P('Cakar kursi Mas Pur', "Scratch Mas Pur's chair"), noise: 3 },
+  { id: 'curi_ayam', area: 'maspur', icon: '🍗', name: P('Curi ayam goreng dari etalase', 'Steal fried chicken from the display'), noise: 0 },
+  { id: 'ayam_dapur', area: 'maspur', icon: '🍗', name: P('Curi ayam di dapur Mas Pur', "Steal chicken in Mas Pur's kitchen"), noise: 0 },
+  { id: 'sambal', area: 'maspur', icon: '🌶️', name: P('Jatuhin botol sambal', 'Knock over the chili sauce'), noise: 8 },
+  { id: 'minta_ayam', area: 'maspur', icon: '😻', name: P('Minta ayam ke pembeli', 'Beg a customer for chicken'), noise: 0 },
+  { id: 'tong_lorong', area: 'maspur', icon: '🗑️', name: P('Bongkar tong sampah lorong', 'Rummage the alley bin'), noise: 7 },
+  // Kos Putri + Gudang Beras (game/maspur/kosgudang.ts)
+  { id: 'kasur_kos', area: 'maspur', icon: '💤', name: P('Tidur di kasur anak kos', 'Nap on a boarding-house bed'), noise: 0 },
+  { id: 'gitar', area: 'maspur', icon: '🎸', name: P('Genjreng gitar anak kos', 'Strum the guitar'), noise: 10 },
+  { id: 'kosmetik', area: 'maspur', icon: '💄', name: P('Jatuhin kosmetik di meja rias', 'Knock over the make-up'), noise: 6 },
+  { id: 'karung', area: 'maspur', icon: '🌾', name: P('Cakar karung beras sampai tumpah', 'Claw a rice sack open'), noise: 5 },
+  { id: 'tikus_gudang', area: 'maspur', icon: '🐭', name: P('Kejar tikus gudang', 'Chase the warehouse mouse'), noise: 4 },
   { id: 'cap_kaki', area: 'proyek', icon: '🐾', name: P('Cap kaki di aspal baru', 'Paw prints in fresh asphalt'), noise: 0, rare: true },
 ];
 export const MBY: Record<string, MDef> = Object.fromEntries(MISCHIEF.map((m) => [m.id, m]));
-export const AREAS = ['rumah', 'taman', 'jalan', 'pasar', 'atap', 'sekolah', 'warung', 'sungai', 'ronda', 'proyek'] as const;
+export const AREAS = ['rumah', 'taman', 'jalan', 'pasar', 'atap', 'sekolah', 'warung', 'sungai', 'ronda', 'maspur', 'proyek'] as const;
 export const AREA_KEY: Record<string, string> = Object.fromEntries(AREAS.map((a) => [a, 'ar_' + a]));
 
 export function addCoins(n: number) {
@@ -312,6 +325,10 @@ function carry(id: string, obj: THREE.Object3D, rotY = Math.PI / 2, scale = 1) {
   sfx.pop();
 }
 
+/** Carried items owned by other modules (e.g. game/maspur/*): what happens when the cat drops or eats them.
+ *  drop: return true when handled (otherwise the item is put on the ground); eat: after the eat animation. */
+export const CARRY_HOOKS: Record<string, { drop?: (obj: THREE.Object3D, p: THREE.Vector3, silent: boolean) => boolean; eat?: (obj: THREE.Object3D) => void; edible?: boolean }> = {};
+
 export function dropCarried(silent = false) {
   const cat = ctx.cat;
   const c = cat.carrying;
@@ -321,6 +338,7 @@ export function dropCarried(silent = false) {
   const b = cat.body;
   const g = ctx.world.phys.groundAt(b.x + f.x * 0.4, b.z + f.z * 0.4, 0.05, b.y + 0.3);
   const p = new THREE.Vector3(b.x + f.x * 0.4, g, b.z + f.z * 0.4);
+  if (CARRY_HOOKS[c.id]?.drop?.(c.obj, p, silent)) return;
   if (c.id === 'bola') {
     ctx.kids.droppedBall(p);
     return;
@@ -369,6 +387,7 @@ function eatCarried() {
     ctx.fx.hearts(cat.body.x, cat.body.y + 0.8, cat.body.z, 4);
     sfx.purr();
     if (c.id === 'kerupuk_nasgor') ctx.nasgor?.refill();
+    CARRY_HOOKS[c.id]?.eat?.(c.obj);
     // eaten market fish: stall gets a new one
     if (c.id === 'ikan_pasar') {
       const pr = ctx.world.props.ikan_pasar;
@@ -831,6 +850,7 @@ export function carryAction(): 'eat' | 'drop' {
   const c = ctx.cat.carrying;
   if (!c) return 'drop';
   if (c.id === 'ikan_dapur' || c.id === 'ikan_asin' || c.id === 'kerupuk' || c.id === 'kerupuk_nasgor' || c.id === 'telur') return 'eat';
+  if (CARRY_HOOKS[c.id]?.edible) return 'eat';
   if (c.id === 'ikan_pasar') return ctx.quests.wantsMarketFish() ? 'drop' : 'eat';
   return 'drop';
 }

@@ -315,6 +315,12 @@ const T: Record<string, Pair> = {
   // traffic & road works
   ar_proyek: { id: 'Proyek Jalan', en: 'Road Works' },
   ar_ronda: { id: 'Pos Ronda', en: 'Guard Hut' },
+  ar_maspur: { id: 'Ayam Goreng Mas Pur', en: "Mas Pur's Fried Chicken" },
+  ar_dapur: { id: 'Dapur Mas Pur', en: "Mas Pur's Kitchen" },
+  ar_lorong: { id: 'Lorong Kucing', en: 'Cat Alley' },
+  ar_kos: { id: 'Kos Putri', en: 'Boarding House' },
+  ar_gudang: { id: 'Gudang Beras', en: 'Rice Warehouse' },
+  ar_jalanraya: { id: 'Jalan Raya', en: 'Main Road' },
   a_ride: { id: 'Naik', en: 'Ride' },
   rideHint: { id: 'Psst... lompat ke atas mobil yang berhenti, lalu numpang jalan-jalan!', en: 'Psst... jump onto a stopped car and hitch a ride!' },
   gateNo: { id: 'Di luar gerbang jalan raya. Kucing main di dalam kompleks saja, ya!', en: "That's the big road outside. Cats play inside the neighborhood!" },

@@ -1073,7 +1073,7 @@ export class UI {
     this.showScreen(
       `<div class="screen-center shade"><div class="panel map-panel">
         <div class="panel-head"><h2>🗺️ ${esc(tr('map'))}</h2><button class="btn small" id="mBack">${esc(fromHud ? tr('resume') : tr('back'))}</button></div>
-        <canvas id="mapC" width="1120" height="690"></canvas>
+        <canvas id="mapC" width="1630" height="690"></canvas>
         <div class="legend"><span>🐱 ${esc(ctx.save.name)}</span><span>⭐ ${esc(tr('questTitle'))}</span><span>🏠 ${esc(tr('ar_rumah'))}</span><span>🛋️ Sofa</span><span>🎣 ${esc(tr('a_fish'))}</span></div>
       </div></div>`,
     );
@@ -1086,7 +1086,7 @@ export class UI {
   }
   drawMap(c: HTMLCanvasElement) {
     const g = c.getContext('2d')!;
-    const x0 = -90, z0 = -33, x1 = 68, z1 = 64;
+    const x0 = -90, z0 = -33, x1 = 140, z1 = 64; // east: the main road + Ayam Goreng Mas Pur
     const sx = c.width / (x1 - x0), sz = c.height / (z1 - z0);
     const X = (x: number) => (x - x0) * sx, Z = (z: number) => (z - z0) * sz;
     // outside the walls
@@ -1096,6 +1096,7 @@ export class UI {
     g.fillRect(X(-46), Z(-31), 112 * sx, 70 * sz);
     g.fillRect(X(-88), Z(-20), 42 * sx, 50 * sz);
     g.fillRect(X(-10), Z(39), 54 * sx, 23 * sz);
+    g.fillRect(X(91.4), Z(11.5), 44.6 * sx, 48 * sz); // the Mas Pur block
     for (const r of ctx.world.rects) {
       g.fillStyle = r.c;
       g.fillRect(X(r.x0), Z(r.z0), (r.x1 - r.x0) * sx, (r.z1 - r.z0) * sz);
@@ -1123,6 +1124,13 @@ export class UI {
     lbl('🏪 ' + tr('ar_warung'), -56, -15.5);
     lbl('🌊 ' + tr('ar_sungai'), 26, 46.2);
     lbl('🛖 ' + tr('ar_ronda'), -41, 12.6);
+    // across the main road: the Mas Pur block (restaurant, kos, gudang, lorong)
+    g.font = '800 24px "Baloo 2", system-ui, sans-serif';
+    lbl('🍗 ' + tr('ar_maspur'), 116, 43.5);
+    lbl(tr('ar_kos'), 108.5, 27);
+    lbl(tr('ar_gudang'), 122.3, 27);
+    lbl(tr('ar_jalanraya'), 84, -10);
+    g.font = '800 28px "Baloo 2", system-ui, sans-serif';
     g.font = '38px system-ui, sans-serif';
     const icon = (t: string, x: number, z: number) => g.fillText(t, X(x), Z(z) + 15);
     icon('🛋️', ctx.world.pts.sofa.x, ctx.world.pts.sofa.z);
