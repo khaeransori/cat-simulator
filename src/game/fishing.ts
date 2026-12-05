@@ -24,7 +24,7 @@ export interface FishDef {
   rare?: boolean; // shiny + banner, harder to reel
   junk?: boolean; // not a fish (any-fish quests skip it)
   hard?: boolean; // narrower green zone (lele-like)
-  mesh?: 'boot' | 'sandal' | 'crab' | 'frog';
+  mesh?: 'boot' | 'sandal' | 'crab' | 'frog' | 'bottle';
 }
 export const FISH: FishDef[] = [
   // kolam taman (order of the first 5 is kept: old saves + pickFish use FISH[4] = emas)
@@ -47,6 +47,12 @@ export const FISH: FishDef[] = [
   { id: 'koi', name: P('Ikan Koi', 'Koi'), icon: '🎏', color: 0xf4511e, scale: 1.0, w: 50, coins: 3, spot: 'tong', cm: [20, 40] },
   { id: 'guppy', name: P('Ikan Guppy', 'Guppy'), icon: '🐟', color: 0x26c6da, scale: 0.5, w: 46, coins: 2, spot: 'tong', cm: [3, 6] },
   { id: 'koiPelangi', name: P('Koi Pelangi', 'Rainbow Koi'), icon: '🌈', color: 0xff80ab, scale: 1.2, w: 4, coins: 15, spot: 'tong', cm: [35, 55], rare: true },
+  // sungai (weekly drop "Mancing di Sungai bareng Pak Karyo")
+  { id: 'wader', name: P('Ikan Wader', 'Minnow'), icon: '🐟', color: 0xcfd8dc, scale: 0.55, w: 40, coins: 2, spot: 'sungai', cm: [6, 12] },
+  { id: 'gabus', name: P('Ikan Gabus', 'Snakehead'), icon: '🐍', color: 0x4e5a3a, scale: 1.2, w: 26, coins: 3, spot: 'sungai', cm: [25, 50], hard: true },
+  { id: 'udangGalah', name: P('Udang Galah', 'River Prawn'), icon: '🦐', color: 0x5c7fa3, scale: 0.85, w: 22, coins: 3, spot: 'sungai', cm: [10, 25] },
+  { id: 'botol', name: P('Botol Plastik', 'Plastic Bottle'), icon: '🧴', color: 0x81d4fa, scale: 1, w: 9, coins: 0, spot: 'sungai', cm: [15, 25], junk: true, mesh: 'bottle' },
+  { id: 'dewa', name: P('Ikan Dewa', 'Mahseer King'), icon: '🐲', color: 0x4db6ac, scale: 1.3, w: 3, coins: 15, spot: 'sungai', cm: [40, 70], rare: true },
 ];
 export const FBY: Record<string, FishDef> = Object.fromEntries(FISH.map((f) => [f.id, f]));
 
@@ -72,6 +78,7 @@ export interface SpotDef {
   target: string; // quest target name (Quests.targetPoint)
   unlocked: () => boolean;
   build?: (S: StaticBuilder) => void; // static props for this spot (merged into one mesh)
+  sign?: THREE.Vector3; // where the 🎣 board stands (default: beside the seat)
 }
 const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
 const RY = 3.6; // rooftop height (map.ts)
@@ -105,6 +112,10 @@ export const SPOTS: SpotDef[] = [
       for (const [x, z] of [[25.6, 31.7], [26.5, 32.2]]) S.mm(x, 0.485, z, x + 0.3, 0.49, z + 0.12, 0x37474f, { collide: false }); // fish shadows
       S.box(27.6, 0, 32.2, 0.5, 0.4, 0.5, 0xf5f5f5, { top: 0xe0e0e0 }); // small bucket
     },
+  },
+  {
+    // wooden platform on the north river bank (built in map.ts: pts.riverFish / riverFishLook)
+    id: 'sungai', name: P('Sungai', 'River'), icon: '🏞️', area: 'sungai', seat: 'riverFish', water: V(12, 0.06, 52.4), yaw: 0, spread: 0.5, r: 1.2, target: 'spot_sungai', unlocked: () => true, sign: V(10.6, 0, 48.4),
   },
   {
     id: 'tong', name: P('Tong Air Hujan', 'Rain Barrel'), icon: '🛢️', area: 'atap', seat: V(25.5, RY, -23.0), water: V(25.5, RY + 0.54, -24.55), yaw: Math.PI, spread: 0.3, r: 1.2, target: 'spot_tong', unlocked: () => !!ctx.save.unlocked.atap,
@@ -204,7 +215,8 @@ export class Fishing {
     const m = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.42), new THREE.MeshBasicMaterial({ map: tex, side: THREE.DoubleSide }));
     m.position.set(0, 0.95, 0);
     g.add(m);
-    g.position.set(seat.x + fz * 1.3 + fx * 0.2, seat.y, seat.z - fx * 1.3 + fz * 0.2);
+    if (sp.sign) g.position.copy(sp.sign);
+    else g.position.set(seat.x + fz * 1.3 + fx * 0.2, seat.y, seat.z - fx * 1.3 + fz * 0.2);
     g.rotation.y = sp.yaw;
     ctx.scene.add(g);
     g.visible = sp.unlocked();
@@ -425,6 +437,12 @@ export class Fishing {
           g.add(mbox(0.03, 0.05, 0.03, 0x111111, 0.1, 0.07, 0.04 * sz));
         }
         return g;
+      case 'bottle':
+        g.add(mbox(0.3, 0.11, 0.11, f.color, 0, 0, 0));
+        g.add(mbox(0.06, 0.07, 0.07, f.color, 0.18, 0, 0));
+        g.add(mbox(0.04, 0.08, 0.08, 0x1565c0, 0.23, 0, 0));
+        g.add(mbox(0.14, 0.115, 0.115, 0xffffff, -0.02, 0, 0));
+        return g;
       case 'frog':
         g.add(mbox(0.16, 0.1, 0.13, f.color, 0, 0, 0));
         g.add(mbox(0.16, 0.03, 0.04, f.color, -0.14, 0, 0));
@@ -475,6 +493,7 @@ export class Fishing {
     ctx.catHappy = true;
     ctx.after(1.5, () => (ctx.catHappy = false));
     ctx.quests.onFish(f.id); // quests decide whether junk counts
+    if (f.spot === 'sungai') ctx.karyo?.onRiverFish(f);
     ctx.album?.onFish(f, first);
     writeSave(s);
   }

@@ -33,6 +33,7 @@ import { BalloonMan } from './game/balloons';
 import { Courier } from './game/courier';
 import { Ronda } from './game/ronda';
 import { NasiGoreng } from './game/nasgor';
+import { Karyo } from './game/karyo';
 import { PhotoMode } from './ui/photo';
 import { UI, HUD_HTML } from './ui/ui';
 import { input, setupInput } from './input';
@@ -124,6 +125,8 @@ function boot() {
   // night patrol (Pak Hansip + Pos Ronda) and Pak Darto's nasi goreng cart; both add themselves to ctx.npcs
   ctx.ronda = new Ronda();
   ctx.nasgor = new NasiGoreng();
+  // Pak Karyo the river angler (daytime); adds himself to ctx.npcs
+  ctx.karyo = new Karyo();
   const dimas = new Human('dimas', { kid: true, skin: 0xc68e5f, top: 'kaosBola', topC: 0xe63946, topC2: 0xffffff, long: false, bottom: 'pendek', botC: 0x1d3557, head: 'topi', headC: 0x1d3557, hair: 0x1b1410, shoes: 0xf1faee }, 'kid', pts.kidA, { x0: -30, z0: 5, x1: 12, z1: 39 }, 1.8);
   const putri = new Human('putri', { kid: true, skin: 0xe0ac7e, top: 'tunik', topC: 0xf48fb1, topPat: 'bunga', topC2: 0xffffff, long: true, bottom: 'celana', botC: 0x7e57c2, head: 'kerudungAnak', headC: 0xffffff, shoes: 0xec407a }, 'kid', pts.kidB, { x0: -30, z0: 5, x1: 12, z1: 39 }, 2.0);
   ctx.kids = new Kids(dimas, putri);
@@ -332,6 +335,7 @@ function boot() {
       ctx.courier.update(gdt);
       ctx.ronda.update(gdt);
       ctx.nasgor.update(gdt);
+      ctx.karyo.update(gdt);
       ctx.progress.update(gdt);
       ctx.props.update(gdt);
       ctx.works.update(gdt);
@@ -346,7 +350,7 @@ function boot() {
       const far2 = 52 * 52;
       for (const f of ctx.flocks as Flock[]) if (f.state === 'ground' && !f.hidden) for (const b of f.birds) b.m.root.visible = (b.x - cp.x) ** 2 + (b.z - cp.z) ** 2 < far2;
       for (const fl of ctx.butterflies.flies) fl.g.visible = ctx.butterflies.state !== 'away' && (fl.g.position.x - cp.x) ** 2 + (fl.g.position.z - cp.z) ** 2 < far2;
-      for (const h of [satpam, buWarung]) {
+      for (const h of [satpam, buWarung, ctx.karyo.npc as Human]) {
         const v = h.active && (h.body.x - cp.x) ** 2 + (h.body.z - cp.z) ** 2 < far2;
         h.model.root.visible = v;
         h.shadow.visible = v;

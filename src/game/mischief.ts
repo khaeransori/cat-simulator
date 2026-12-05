@@ -57,6 +57,8 @@ export const MISCHIEF: MDef[] = [
   { id: 'kupu', area: 'sungai', icon: '🦋', name: P('Kejar kupu-kupu', 'Chase the butterflies'), noise: 0 },
   { id: 'bebek', area: 'sungai', icon: '🦆', name: P('Ganggu bebek', 'Bother the ducks'), noise: 6 },
   { id: 'cebur', area: 'sungai', icon: '💦', name: P('Cebur-ceburan di batu', 'Splash on the stepping stones'), noise: 3 },
+  // Pak Karyo's bait tin on the river bank (game/karyo.ts); he is not out at night => not for quests
+  { id: 'umpan', area: 'sungai', icon: '🪱', name: P('Tumpahin kaleng umpan Pak Karyo', "Tip over Karyo's bait tin"), noise: 6, rare: true },
   { id: 'numpang', area: 'jalan', icon: '🚗', name: P('Numpang mobil lewat', 'Hitch a ride on a car'), noise: 0 },
   // Pos Ronda (game/ronda.ts) + Pak Darto's nasi goreng cart (game/nasgor.ts, nights only => rare)
   { id: 'kentongan', area: 'ronda', icon: '🥁', name: P('Pukul kentongan', 'Bang the kentongan'), noise: 16 },

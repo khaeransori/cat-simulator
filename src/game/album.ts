@@ -54,6 +54,7 @@ export function buildBadges(): Badge[] {
     { id: 'kardus3', icon: '📦', name: P('Raja Kardus', 'Box King'), desc: P('Ngumpet di kardus pada 3 hari berbeda', 'Hide in a box on 3 different days'), coins: 20, item: 'head:topiKardus', done: () => (ctx.save.kurir?.hid || 0) >= 3, prog: () => [Math.min(3, ctx.save.kurir?.hid || 0), 3] },
     { id: 'ninja3', icon: '🥷', name: P('Ninja Malam', 'Night Ninja'), desc: P('Mengendap di belakang Pak Hansip pada 3 malam', 'Sneak up behind the night guard on 3 nights'), coins: 25, done: () => (ctx.save.ronda?.ninja || 0) >= 3, prog: () => [Math.min(3, ctx.save.ronda?.ninja || 0), 3] },
     { id: 'nasgor3', icon: '🍳', name: P('Pelanggan Setia', 'Regular Customer'), desc: P('Dapat telur dadar dari Pak Darto pada 3 malam', 'Get omelette from Darto on 3 nights'), coins: 20, done: () => (ctx.save.nasgor?.n || 0) >= 3, prog: () => [Math.min(3, ctx.save.nasgor?.n || 0), 3] },
+    { id: 'karyo3', icon: '🎣', name: P('Juara Sungai', 'River Champ'), desc: P('Tunjukin ikan pesanan Pak Karyo pada 3 hari', "Show Karyo the fish he wished for on 3 days"), coins: 25, done: () => (ctx.save.karyo?.n || 0) >= 3, prog: () => [Math.min(3, ctx.save.karyo?.n || 0), 3] },
     { id: 'firstMischief', icon: '😼', name: P('Mulai Nakal', 'First Mischief'), desc: P('Lakukan kenakalan pertama', 'Do your first mischief'), coins: 5, done: () => MISCHIEF.some((m) => done(m.id)) },
   );
   for (const a of AREAS()) {

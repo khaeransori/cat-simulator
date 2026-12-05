@@ -15,7 +15,7 @@ const qProgressUI = (d: any) => qProgress(d.q, d);
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 const hex = (n: number) => '#' + n.toString(16).padStart(6, '0');
 
-export type Face = 'cat' | 'lisa' | 'mama' | 'belang' | 'mpus' | 'dodi' | 'bayu' | 'hansip' | 'darto';
+export type Face = 'cat' | 'lisa' | 'mama' | 'belang' | 'mpus' | 'dodi' | 'bayu' | 'hansip' | 'darto' | 'karyo';
 
 export function faceSVG(kind: Face, fur?: number) {
   if (kind === 'mama') {
@@ -26,6 +26,9 @@ export function faceSVG(kind: Face, fur?: number) {
   }
   if (kind === 'hansip') {
     return `<svg viewBox="0 0 64 64" width="100%" height="100%"><rect width="64" height="64" fill="#1a2340"/><circle cx="52" cy="10" r="6" fill="#fff8d0"/><rect x="14" y="16" width="36" height="38" rx="3" fill="#a86f45"/><rect x="11" y="8" width="42" height="11" fill="#34502a"/><rect x="28" y="10" width="8" height="6" fill="#fdd835"/><rect x="24" y="18" width="28" height="4" fill="#111"/><rect x="22" y="28" width="5" height="7" fill="#1d1d24"/><rect x="37" y="28" width="5" height="7" fill="#1d1d24"/><rect x="22" y="39" width="20" height="4" fill="#2a1a10"/><rect x="26" y="45" width="12" height="3" fill="#6b2f22"/><rect x="8" y="54" width="48" height="10" fill="#3f5a2c"/><rect x="40" y="54" width="10" height="10" fill="#7b1f2b"/></svg>`;
+  }
+  if (kind === 'karyo') {
+    return `<svg viewBox="0 0 64 64" width="100%" height="100%"><rect width="64" height="64" fill="#d8f0ff"/><rect y="50" width="64" height="14" fill="#4aa3df"/><rect x="14" y="20" width="36" height="34" rx="3" fill="#9c6a42"/><polygon points="32,2 2,22 62,22" fill="#d9b779"/><rect x="4" y="20" width="56" height="4" fill="#b8954f"/><rect x="14" y="24" width="6" height="8" fill="#b0b0b0"/><rect x="44" y="24" width="6" height="8" fill="#b0b0b0"/><rect x="22" y="30" width="5" height="6" fill="#1d1d24"/><rect x="37" y="30" width="5" height="6" fill="#1d1d24"/><rect x="22" y="40" width="20" height="4" fill="#d0d0d0"/><rect x="26" y="46" width="12" height="3" fill="#6b2f22"/><rect x="8" y="54" width="48" height="10" fill="#4f7aa3"/></svg>`;
   }
   if (kind === 'darto') {
     return `<svg viewBox="0 0 64 64" width="100%" height="100%"><rect width="64" height="64" fill="#3a2a40"/><rect x="46" y="38" width="14" height="10" fill="#ff8f00"/><rect x="14" y="16" width="36" height="38" rx="3" fill="#b07444"/><rect x="13" y="8" width="38" height="11" fill="#1b1b1b"/><rect x="22" y="28" width="5" height="7" fill="#1d1d24"/><rect x="37" y="28" width="5" height="7" fill="#1d1d24"/><rect x="22" y="39" width="20" height="4" fill="#2a1a10"/><rect x="25" y="45" width="14" height="3" fill="#6b2f22"/><rect x="8" y="54" width="48" height="10" fill="#f5f5f5"/><rect x="20" y="54" width="24" height="10" fill="#2e7d32"/></svg>`;
@@ -86,6 +89,7 @@ const ICON: Record<string, string> = {
   'back:balon': '🎈',
   'head:topiKardus': '📦',
   'head:senterKepala': '🔦',
+  'head:caping': '👒',
 };
 
 type Line = { who: string; text: string; face: Face };
@@ -490,7 +494,7 @@ export class UI {
       t.i = Math.min(t.full.length, n);
       $('dlgTxt').textContent = t.full.slice(0, t.i);
       const face = this.dialogQ[0]?.face;
-      sfx.voice(face === 'mama' ? 1.1 : face === 'lisa' ? 1.8 : face === 'belang' ? 1.2 : face === 'mpus' ? 1.6 : face === 'dodi' ? 1.05 : face === 'bayu' ? 0.95 : face === 'hansip' ? 0.85 : face === 'darto' ? 0.9 : 1.5, 0.05);
+      sfx.voice(face === 'mama' ? 1.1 : face === 'lisa' ? 1.8 : face === 'belang' ? 1.2 : face === 'mpus' ? 1.6 : face === 'dodi' ? 1.05 : face === 'bayu' ? 0.95 : face === 'hansip' ? 0.85 : face === 'darto' ? 0.9 : face === 'karyo' ? 0.8 : 1.5, 0.05);
     }
   }
 
@@ -604,7 +608,7 @@ export class UI {
           if (slot === 'fur') sw = `<div class="sw" style="background:${hex(it.color!)}"></div>`;
           else if (slot === 'eyes') sw = `<div class="sw" style="background:linear-gradient(90deg, ${hex(it.color!)} 50%, ${hex(it.color2 ?? it.color!)} 50%)"></div>`;
           else sw = `<div class="sw">${ICON[key(it)] ?? '•'}</div>`;
-          const st = worn ? `<span class="st own">✓ ${esc(tr('wearing'))}</span>` : owned ? `<span class="st own">${esc(tr('wear'))}</span>` : it.quest ? `<span class="st">🔒 ${it.quest === 'special' ? '⭐' : it.quest === 'streak' ? '🔥 7' : it.quest === 'dodi' ? '🎈' : it.quest === 'hansip' ? '🔦' : 'Lisa'}</span>` : it.album ? `<span class="st">🔒 📖</span>` : `<span class="st">🐟 ${it.price}</span>`;
+          const st = worn ? `<span class="st own">✓ ${esc(tr('wearing'))}</span>` : owned ? `<span class="st own">${esc(tr('wear'))}</span>` : it.quest ? `<span class="st">🔒 ${it.quest === 'special' ? '⭐' : it.quest === 'streak' ? '🔥 7' : it.quest === 'dodi' ? '🎈' : it.quest === 'hansip' ? '🔦' : it.quest === 'karyo' ? '🎣' : 'Lisa'}</span>` : it.album ? `<span class="st">🔒 📖</span>` : `<span class="st">🐟 ${it.price}</span>`;
           return `<button class="tile ${sel ? 'sel' : ''} ${owned ? '' : 'locked'}" data-k="${key(it)}">${sw}<span>${esc(L(it.name))}</span>${st}</button>`;
         })
         .join('');
@@ -616,7 +620,7 @@ export class UI {
         let btn: string;
         if (worn) btn = `<button class="btn small" disabled>✓ ${esc(tr('wearing'))}</button>`;
         else if (owned) btn = `<button class="btn small green" id="selAct">${esc(tr('wear'))}</button>`;
-        else if (sel.quest) btn = `<button class="btn small" disabled>🔒 ${esc(tr(sel.quest === 'special' ? 'specialLock' : sel.quest === 'streak' ? 'streakLock' : sel.quest === 'dodi' ? 'dodiLock' : sel.quest === 'hansip' ? 'hansipLock' : 'questLock'))}</button>`;
+        else if (sel.quest) btn = `<button class="btn small" disabled>🔒 ${esc(tr(sel.quest === 'special' ? 'specialLock' : sel.quest === 'streak' ? 'streakLock' : sel.quest === 'dodi' ? 'dodiLock' : sel.quest === 'hansip' ? 'hansipLock' : sel.quest === 'karyo' ? 'karyoLock' : 'questLock'))}</button>`;
         else if (sel.album) btn = `<button class="btn small" disabled>🔒 ${esc(tr('albumLock'))}</button>`;
         else btn = `<button class="btn small primary" id="selAct" ${s.coins < sel.price ? 'data-poor="1"' : ''}>${esc(tr('buy'))} 🐟 ${sel.price}</button>`;
         bar = `<div class="sel-bar"><span class="nm">${esc(L(sel.name))}</span>${btn}</div>`;

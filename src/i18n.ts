@@ -148,6 +148,12 @@ const T: Record<string, Pair> = {
   beamCaught: { id: 'Ketahuan senter Pak Hansip! Ngumpet di gelap, ya.', en: "Caught in the guard's torch! Stay in the dark." },
   ninjaToast: { id: 'Ninja! Mengendap di belakang Pak Hansip ({n}/3)', en: 'Ninja! Sneaked up behind the guard ({n}/3)' },
   telurGot: { id: 'Dapat telur dadar! Nyam!', en: 'Got some omelette! Yum!' },
+  // Mancing di Sungai (Pak Karyo)
+  a_show: { id: 'Tunjukin', en: 'Show' },
+  capingItem: { id: 'Caping', en: 'Straw hat' },
+  karyoLock: { id: 'Hadiah dari Pak Karyo', en: "Karyo's reward" },
+  karyoWant: { id: 'Pak Karyo pengen lihat {fish}. Mancing di Sungai!', en: 'Karyo wants to see {fish}. Fish at the river!' },
+  karyoShow: { id: 'Dapat {fish}! Tunjukin ke Pak Karyo', en: 'Got {fish}! Show it to Karyo' },
 
   // Sofa confirm
   sofaConfirm: { id: 'Pura-pura tidur sekarang? Hari ini akan selesai.', en: 'Fake-sleep now? The day will end.' },

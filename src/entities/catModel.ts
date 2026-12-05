@@ -329,6 +329,15 @@ export class CatModel {
         h.add(B(0.09, 0.07, 0.02, new THREE.MeshBasicMaterial({ color: 0xfff6c8 }), 0, 0.04, 0.25));
         break;
       }
+      case 'caping': {
+        // little conical bamboo hat (Pak Karyo's reward) with a dark band and a knob on top
+        const c = new THREE.Mesh(new THREE.ConeGeometry(0.3, 0.16, 10), lam(0xd9b779));
+        c.position.y = 0.1;
+        const ring = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.025, 10), lam(0xb8954f));
+        ring.position.y = 0.025;
+        h.add(c, ring, B(0.05, 0.04, 0.05, lam(0x8d6e3f), 0, 0.19, 0));
+        break;
+      }
       case 'topiKardus': {
         // a little cardboard box worn as a hat, flaps up, tape on top (sticker Raja Kardus)
         const c = lam(0xc9955a), ct = lam(0xdcae72);

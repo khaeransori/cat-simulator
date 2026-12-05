@@ -1,5 +1,16 @@
 # Update mingguan Cat Simulator
 
+## Minggu 2026-12-05: Mancing di Sungai bareng Pak Karyo 🎣🏞️
+
+- **Tempat mancing baru: Sungai.** Dermaga kayu kecil di tepi sungai (dekat jembatan bambu) sekarang bisa dipakai mancing; ada papan 🎣 di sebelahnya.
+- **5 tangkapan baru khas sungai:** Ikan Wader, Ikan Gabus (susah ditarik), Udang Galah, Botol Plastik (sampah, bikin sungai bersih), dan ikan langka **Ikan Dewa** ✨. Semuanya masuk Album tab Ikan (ada stiker "Lengkap: Sungai").
+- **NPC baru: Pak Karyo, pemancing sungai** (siang saja). Kakek berkumis dan beruban, pakai caping bambu, kemeja biru lengan panjang, celana panjang cokelat, handuk kecil di leher. Dia jalan-jalan di jalan setapak tepi sungai lalu duduk mancing di tepi sungai sebelah timur dermaga (joran, senar, pelampung oranye di air). Kadang pelampungnya goyang: "Nah! Dapat ikan!". Hujan pakai payung hijau, malam dia pulang.
+- **Misi harian "Ikan Pesanan Pak Karyo":** ngobrol dengannya, dia pengen lihat satu ikan hari itu (Wader, Gabus, atau Udang Galah). Mancing di dermaga sampai dapat ikan itu, lalu kembali ke Pak Karyo dan tekan **Tunjukin**. Pertama kali dapat **Caping** 👒 (slot Kepala) + 15 koin; berikutnya +5 koin.
+- Pak Karyo ikut senang kalau kucing dapat ikan di dekatnya ("Tarikanmu bagus!"), dan memuji kalau yang terpancing botol plastik.
+- **Kenakalan baru: Tumpahin kaleng umpan Pak Karyo** (area Sungai, siang saja). Kaleng cacingnya terguling, Pak Karyo kaget lalu mengusir kucing (tidak menyakiti).
+- **Stiker baru: Juara Sungai** (tunjukin ikan pesanan Pak Karyo pada 3 hari, +25 koin).
+- Cara menemukan: dari Taman, jalan lewat gang ke selatan sampai papan SUNGAI. Dermaga kayu ada di depan, Pak Karyo di tepi sungai sebelah kanannya (bawa ember biru).
+
 ## Minggu 2026-11-28 (tambahan 2): Ronda Malam & Nasi Goreng 🌙🔦🍳
 
 - **Tempat baru: Pos Ronda** di rumput sebelah barat taman (dekat trotoar). Ada bale bambu, papan POS RONDA / SISKAMLING, kentongan yang digantung, termos kopi merah, gelas, dan TV kecil yang nyala kedip-kedip kalau malam.

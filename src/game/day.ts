@@ -90,6 +90,7 @@ export class Day {
     ctx.courier?.reset();
     ctx.ronda?.reset();
     ctx.nasgor?.reset();
+    ctx.karyo?.reset();
     ctx.bubbles.clearAll();
     this.mama.active = false;
     this.doneToday = new Set();

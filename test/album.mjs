@@ -8,6 +8,7 @@ const SEATS = {
   got: [-4, 0.15, 4.6, Math.PI, 'fishing_got'],
   bak: [26, 0, 30.2, 0, 'fishing_bak'],
   tong: [25.5, 3.6, -22.6, Math.PI, 'fishing_tong'],
+  sungai: [12, 0.3, 50.3, 0, 'fishing_sungai'],
 };
 const h = await start();
 await h.play();
@@ -63,22 +64,23 @@ for (const id of ['bak', 'tong']) {
   check(`${id}: locked before unlock`, !en && near !== iid, `unlocked=${en} near=${near}`);
 }
 const avail0 = await h.ev(() => window.__catDev.fishAvailable().map((f) => f.spot));
-check('quest fish only from open spots', avail0.length > 0 && avail0.every((s) => s === 'kolam' || s === 'got'), [...new Set(avail0)].join(','));
+check('quest fish only from open spots', avail0.length > 0 && avail0.every((s) => s === 'kolam' || s === 'got' || s === 'sungai'), [...new Set(avail0)].join(','));
 for (let i = 0; i < 12; i++) {
   const q = await h.ev(() => window.__catDev.genKind('fishKind'));
   const sp = await h.ev((k) => window.__catDev.FBY[k].spot, q.fish);
-  if (!['kolam', 'got'].includes(sp) || q.fish === 'emas' || !q.target) { check('fishKind picks reachable fish', false, q.fish + ' ' + q.target); break; }
+  if (!['kolam', 'got', 'sungai'].includes(sp) || q.fish === 'emas' || !q.target) { check('fishKind picks reachable fish', false, q.fish + ' ' + q.target); break; }
   if (i === 11) check('fishKind picks reachable fish + spot target', true);
 }
 
 // ---- reachable spots, real minigame ----
 await fishAt('kolam');
 await fishAt('got');
+await fishAt('sungai');
 await h.ev(() => { const C = window.__cat; C.save.unlocked.pasar = true; C.save.unlocked.atap = true; C.quests.applyUnlocks(false); });
 await fishAt('bak');
 await fishAt('tong');
 const avail1 = await h.ev(() => [...new Set(window.__catDev.fishAvailable().map((f) => f.spot))].sort().join(','));
-check('quest fish include unlocked spots', avail1 === 'bak,got,kolam,tong', avail1);
+check('quest fish include unlocked spots', avail1 === 'bak,got,kolam,sungai,tong', avail1);
 
 // ---- quest target arrow points to the right spot ----
 const tgt = await h.ev(() => {

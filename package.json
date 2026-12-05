@@ -26,7 +26,8 @@
     "test:houses": "node test/houses-mockup.mjs",
     "test:balloons": "node test/balloons.mjs",
     "test:courier": "node test/courier.mjs",
-    "test:ronda": "node test/ronda.mjs"
+    "test:ronda": "node test/ronda.mjs",
+    "test:karyo": "node test/karyo.mjs"
   },
   "dependencies": {
     "@fontsource/baloo-2": "^5.3.0",

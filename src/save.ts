@@ -65,6 +65,8 @@ export interface SaveData {
   ronda: { met: boolean; got: boolean; n: number; ninja: number };
   /** Pak Darto the fried-rice seller: met, nights he gave the cat some omelette (sticker at 3) */
   nasgor: { met: boolean; n: number };
+  /** Pak Karyo the river angler: met, got the caping, days his wished fish was shown (sticker at 3) */
+  karyo: { met: boolean; got: boolean; n: number };
 }
 
 export interface GiverState {
@@ -110,6 +112,7 @@ export function defaultSave(): SaveData {
     kurir: { met: false, hid: 0 },
     ronda: { met: false, got: false, n: 0, ninja: 0 },
     nasgor: { met: false, n: 0 },
+    karyo: { met: false, got: false, n: 0 },
   };
 }
 
