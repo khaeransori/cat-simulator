@@ -615,8 +615,8 @@ export class MasPurShop {
       }
     }
     // side-on camera from the south: the motor drives across the view
-    this.camOv.pos.set(m.position.x + Math.cos(r.yaw) * 0.6, 1.6, m.position.z + 4.4);
-    this.camOv.look.set(m.position.x + Math.cos(r.yaw) * 0.6, 0.75, m.position.z);
+    this.camOv.pos.set(m.position.x + Math.cos(r.yaw) * 1.2, 2.1, m.position.z + 6.2);
+    this.camOv.look.set(m.position.x + Math.cos(r.yaw) * 0.4, 0.8, m.position.z);
     ctx.camRig.override = this.camOv;
   }
 

@@ -1076,10 +1076,9 @@ export class UI {
     if (ctx.mode === 'play') ctx.paused = true;
     this.showScreen(
       `<div class="screen-center shade"><div class="panel map-panel">
-        <div class="panel-head"><h2>🗺️ ${esc(tr('map'))}</h2><button class="btn small" id="mBack">${esc(fromHud ? tr('resume') : tr('back'))}</button></div>
+        <div class="panel-head"><h2>🗺️ ${esc(tr('map'))}</h2>${fromHud ? ctx.maspurShop?.mapButton?.() || '' : ''}<button class="btn small" id="mBack">${esc(fromHud ? tr('resume') : tr('back'))}</button></div>
         <canvas id="mapC" width="1630" height="690"></canvas>
         <div class="legend"><span>🐱 ${esc(ctx.save.name)}</span><span>⭐ ${esc(tr('questTitle'))}</span><span>🏠 ${esc(tr('ar_rumah'))}</span><span>🛋️ Sofa</span><span>🎣 ${esc(tr('a_fish'))}</span></div>
-        ${fromHud ? ctx.maspurShop?.mapButton?.() || '' : ''}
       </div></div>`,
     );
     this.drawMap($('mapC') as HTMLCanvasElement);

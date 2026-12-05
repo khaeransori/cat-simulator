@@ -2094,6 +2094,7 @@ input[type='range'] {
   display: none;
 }
 .mp-ojek {
-  align-self: center;
-  margin-top: 6px;
+  margin-left: auto;
+  margin-right: 8px;
+  white-space: nowrap;
 }
