@@ -58,7 +58,7 @@ const tr = await h.ev(() => { const R = window.__cat.resto; R.koki.trashT = 0; r
 await h.tp(114.75, 0.06, 26.5, Math.PI);
 const out = await until('C.resto.koki.h.body.z < 23.5', 60);
 const kOut = await h.ev(() => { const k = window.__cat.resto.koki; return { runs: window.__cat.resto.stats.trashRuns, x: k.h.body.x, z: k.h.body.z, mode: k.mode }; });
-check('cook walks out the back door to the lorong bin', !!out && kOut.runs > tr, JSON.stringify(kOut));
+check('cook walks out the back door to the lorong bin', !!out && kOut.runs >= Math.max(1, tr) && kOut.mode === 'trash', JSON.stringify(kOut));
 await gw(1);
 await h.shot('maspur-resto-3-cook-lorong');
 const back = await until("C.resto.koki.mode === 'work' && Math.hypot(C.resto.koki.h.body.x - 108.5, C.resto.koki.h.body.z - 35.8) < 0.6", 60);
@@ -135,7 +135,7 @@ await mis('tong_lorong', 114.45, 0.06, 21.6, -Math.PI / 2, async () => {
   await gw(1.2);
   const b = await h.ev(() => { const R = window.__cat.resto; return { down: R.binDown > 0, rz: R.bin.rotation.z, bone: R.bone.visible, trash: R.trash.visible }; });
   check('...bin tipped, trash + fish bone out', b.down && Math.abs(b.rz) > 1.2 && b.bone && b.trash, JSON.stringify(b));
-  await h.tp(116.2, 0.06, 23.6, -Math.PI * 0.8, 600);
+  await h.tp(114.8, 0.06, 24.6, Math.PI, 900);
   await h.shot('maspur-resto-7-bin');
   const cur = await h.tp(114.95, 0.06, 21.1, 0.3, 500);
   await h.key('KeyE', 300);
@@ -176,6 +176,7 @@ const served = await until('window.__served > 0', 8);
 check('serveCat() → plate → eat → done()', !!served && (await h.ev(() => !window.__cat.resto.plate)));
 
 // ---------- first meeting at the counter front ----------
+await until("C.resto.masPur.mode === 'work'", 20);
 await h.ev(() => { window.__cat.save.maspur.met = false; });
 const cur = await h.tp(114.6, F, 41.3, Math.PI, 600);
 await h.key('KeyE', 600);
@@ -186,10 +187,11 @@ check('first meeting dialog with Mas Pur (sets met)', cur === 'maspur_talk' && (
 
 // ---------- performance: far away, people freeze ----------
 await h.tp(40, 0.2, 0, 0);
+await gw(0.5);
 const f0 = await h.ev(() => window.__cat.resto.cust.map((c) => [c.h.body.x, c.h.body.z]));
 await gw(4);
 const f1 = await h.ev(() => window.__cat.resto.cust.map((c) => [c.h.body.x, c.h.body.z]));
-check('far from the restaurant: NPC logic frozen', f0.every((a, i) => Math.hypot(a[0] - f1[i][0], a[1] - f1[i][1]) < 0.05) && !(await h.ev(() => window.__cat.resto.near)));
+check('far from the restaurant: NPC logic frozen', f0.every((a, i) => Math.hypot(a[0] - f1[i][0], a[1] - f1[i][1]) < 0.05) && !(await h.ev(() => window.__cat.resto.near)), JSON.stringify(f0.map((a, i) => [a, f1[i]]).filter(([a, b]) => Math.hypot(a[0] - b[0], a[1] - b[1]) >= 0.05)));
 
 // ---------- rain: customers with umbrellas outside ----------
 await h.ev(() => { const C = window.__cat; C.day.weather = 'hujan'; C.day.resetWorld(); C.weatherSys.apply('hujan'); C.resto.spawnT = 0.1; });
