@@ -42,7 +42,7 @@ async function pressE(after = 0.4) {
   await p.keyboard.down('KeyE'); await gw(0.1); await p.keyboard.up('KeyE'); await gw(after);
 }
 /** teleport, then wait in GAME time (frames really ran) before reading the nearest interactable */
-async function tp(x, y, z, yaw, sec = 0.35) {
+async function tp(x, y, z, yaw = 0, sec = 0.35) {
   await h.tp(x, y, z, yaw, 0);
   await gw(sec);
   await h.ev(([x, y, z]) => { const b = window.__cat.cat.body; if (Math.hypot(b.x - x, b.z - z) > 0.3) { b.x = x; b.y = y; b.z = z; } }, [x, y, z]);
@@ -247,7 +247,6 @@ check('moving gets up from the chair', (await h.ev(() => window.__cat.cat.state)
 // ---------- the cat walks up the kos stairs (real input) to the rooms ----------
 await h.dialogs();
 await tp(110.5, 0.1, 21.0);
-console.log('before stairs', JSON.stringify(await h.ev(() => ({ st: window.__cat.cat.state, dlg: window.__cat.dialogOpen, paused: window.__cat.paused, mode: window.__cat.mode }))));
 let ok = true, r;
 for (const [x, z] of [[112.0, 22.05], [106.5, 22.05], [104.9, 22.3], [104.9, 23.2], [108.5, 23.3], [108.5, 25.5]]) {
   r = await walkTo(x, z, 25, 0.45);
