@@ -5,7 +5,7 @@
 import { start, check } from './lib.mjs';
 
 const h = await start({ viewport: { width: 1000, height: 560 } });
-await h.play();
+try { await h.play(); } catch { await h.dialogs(4); }
 const p = h.page;
 // any game dialog (quest / reward popups) pauses the world: close it before every teleport
 { const tp0 = h.tp.bind(h); h.tp = async (...a) => { await h.dialogs(4); return tp0(...a); }; }
@@ -36,6 +36,10 @@ async function walkTo(x, z, maxSec = 25, tol = 0.6) {
   }
   await p.keyboard.up('KeyW');
   return pos;
+}
+/** press E held across real game frames (a short real-time tap can fall between frames under load) */
+async function pressE(after = 0.4) {
+  await p.keyboard.down('KeyE'); await gw(0.1); await p.keyboard.up('KeyE'); await gw(after);
 }
 /** teleport, then wait in GAME time (frames really ran) before reading the nearest interactable */
 async function tp(x, y, z, yaw, sec = 0.35) {
@@ -89,14 +93,14 @@ await camOff();
 // meow near Ayu: "Pus, sini, pus!"
 await tp(111.0, 0.3, 22.4);
 const pus0 = await h.ev(() => window.__cat.kosgudang.stats.pus);
-await h.key('KeyM', 100);
+await p.keyboard.down('KeyM'); await gw(0.1); await p.keyboard.up('KeyM');
 const pus1 = await until((p0) => window.__cat.kosgudang.stats.pus > p0 && window.__cat.kosgudang.stats.pus, 3, pus0);
 check('meow near a resident → "Pus, sini, pus!"', pus1 > pus0);
 
 // ---------- mischief, every one via teleport + E ----------
 async function doE(label, id, mis, [x, y, z, yaw]) {
   const cur = await tp(x, y, z, yaw);
-  await h.key('KeyE', 300);
+  await pressE(0.3);
   const ok = await until((m) => window.__cat.day.doneToday.has(m), 6, mis);
   check(`${label}: E on "${id}" → ${mis}`, cur === id && !!ok, `current=${cur}`);
 }
@@ -114,7 +118,7 @@ check('gitar: resident says "Wah, kucing pintar main gitar!" + save.kosgudang.gi
 // boneka hug (non-mischief)
 let bon = await tp(108.6, 3.5, 28.5, -0.55);
 if (bon !== 'boneka') { console.log('boneka retry', JSON.stringify(await h.ev(() => ({ st: window.__cat.cat.state, b: window.__cat.cat.body, mode: window.__cat.mode, dlg: window.__cat.dialogOpen })))); await gw(1); bon = await tp(108.6, 3.5, 28.5, -0.55); }
-await h.key('KeyE', 300);
+await pressE(0.3);
 check('boneka kucing in room 15: hug interaction', bon === 'boneka', String(bon));
 await gw(1);
 // kosmetik (room 16)
@@ -160,13 +164,12 @@ await h.shot('kosgudang-karung');
 await camOff();
 // tikus_gudang: the mouse flees (cat ~2 m), then a touch → squeak + escape into a hole
 await gw(3);
-const m0 = await h.ev(() => { const m = window.__cat.kosgudang.mice[0]; m.state = 'roam'; m.queue.length = 0; return { x: m.x, z: m.z, st: m.state }; });
-await tp(m0.x + 1.9, 0.12, m0.z, -Math.PI / 2);
-await gw(0.25);
-const fl = await h.ev(([cx]) => { const m = window.__cat.kosgudang.mice[0]; return { st: m.state, sp: m.speed }; }, [m0.x]);
+const m0 = await h.ev(() => { const m = window.__cat.kosgudang.mice[0]; m.state = 'roam'; m.queue.length = 0; m.flees = 0; m.maxSpeed = 0; return { x: m.x, z: m.z, st: m.state }; });
+await h.tp(m0.x + 1.9, 0.12, m0.z, -Math.PI / 2, 0);
+const fl = await until(() => { const m = window.__cat.kosgudang.mice[0]; m.maxSpeed = Math.max(m.maxSpeed, m.speed); return m.flees > 0 && { st: 'flee', n: m.flees, sp: m.maxSpeed }; }, 3);
 await gw(0.6);
 const m1 = await h.ev(() => { const m = window.__cat.kosgudang.mice[0], b = window.__cat.cat.body; return { d: Math.hypot(m.x - b.x, m.z - b.z), st: m.state }; });
-check('mouse flees fast when the cat is near', fl.st === 'flee' && fl.sp > 3 && m1.d > 1.9, JSON.stringify({ fl, m1 }));
+check('mouse flees fast when the cat is near', fl && fl.sp > 3 && m1.d > 1.9, JSON.stringify({ fl, m1 }));
 // pounce with E (interactable 'tikus' within 1.6 m) — freeze it a moment so the test can line up
 const touched = [];
 for (let i = 0; i < 10 && (await h.ev(() => window.__cat.save.kosgudang.mice)) < 5; i++) {
@@ -222,26 +225,33 @@ check('stickers Anak Kos + Pemburu Tikus earned', badges.every(Boolean), JSON.st
 await gw(3);
 await h.dialogs();
 const hb = await tp(111.35, 3.5, 27.3, Math.PI / 2);
-await h.key('KeyE', 600);
+await pressE(0.6);
 const hid = await h.ev(() => { const c = window.__cat, b = c.cat.body; const j = c.npcs.find((n) => n.name === 'joko'); const d = c.kosgudang.dewi.h; return { hidden: c.catHidden(), see: [j, d].map((n) => n.canSee(b.x, b.y, b.z)), st: c.cat.state }; });
 check('room 16 box: hide → ctx.catHidden() and canSee false', hb === 'kardus_kos' && hid.hidden && hid.see.every((s) => !s), JSON.stringify({ hb, hid }));
 await wake();
 // teras chair (non-mischief)
 await h.ev(() => { const a = window.__cat.kosgudang.ayu; a.h.pathI = 0; a.h.body.x = 111.3; a.h.body.y = 0.3; a.h.body.z = 26.6; a.h.state = 'wait'; a.h.waitT = 30; a.arrivedI = -1; a.act = ''; });
 await gw(0.3);
+await h.dialogs();
 const ch = await tp(112.0, 0.3, 22.75, 0);
-await h.key('KeyE', 600);
+await pressE(0.6);
+if ((await h.ev(() => window.__cat.cat.state)) !== 'ride') {
+  console.log('chair retry', JSON.stringify(await h.ev(() => ({ st: window.__cat.cat.state, cur: window.__cat.interact.current?.id, dlg: window.__cat.dialogOpen, paused: window.__cat.paused, mode: window.__cat.mode }))));
+  await h.dialogs(); await tp(112.0, 0.3, 22.75, 0); await pressE(0.6);
+}
 const sit = await h.ev(() => ({ s: window.__cat.cat.state, k: window.__cat.kosgudang.catSitting, y: window.__cat.cat.body.y }));
 check('teras plastic chair: sit', ch === 'kursi_teras' && sit.s === 'ride' && sit.k, JSON.stringify({ ch, sit }));
 await p.keyboard.down('KeyW'); await gw(0.4); await p.keyboard.up('KeyW');
 check('moving gets up from the chair', (await h.ev(() => window.__cat.cat.state)) !== 'ride');
 
 // ---------- the cat walks up the kos stairs (real input) to the rooms ----------
+await h.dialogs();
 await tp(110.5, 0.1, 21.0);
+console.log('before stairs', JSON.stringify(await h.ev(() => ({ st: window.__cat.cat.state, dlg: window.__cat.dialogOpen, paused: window.__cat.paused, mode: window.__cat.mode }))));
 let ok = true, r;
 for (const [x, z] of [[112.0, 22.05], [106.5, 22.05], [104.9, 22.3], [104.9, 23.2], [108.5, 23.3], [108.5, 25.5]]) {
   r = await walkTo(x, z, 25, 0.45);
-  if (r.d > 0.9) { ok = false; console.log('stuck before', x, z, r); break; }
+  if (r.d > 0.9) { ok = false; console.log('stuck before', x, z, r, await h.ev(() => { const c = window.__cat; return JSON.stringify({ st: c.cat.state, keys: [...c.input?.keys ?? []], mx: c.input?.mx, ov: !!c.camRig.override, cut: c.cutFreeze, og: c.cat.body.onGround, dlg: c.dialogOpen, paused: c.paused, mode: c.mode, carrying: c.cat.carrying }); })); break; }
 }
 check('cat walks up the kos stairs, along the selasar into room 15', ok && r.y > 3.3, JSON.stringify(r));
 

@@ -888,6 +888,10 @@ export class Mouse {
   enabled = true;
   speed = 1;
   touches = 0;
+  /** how often it ran away from the cat (tests) */
+  flees = 0;
+  /** top speed reached (tests) */
+  maxSpeed = 0;
   constructor(public id: string, public pts: THREE.Vector3[], public holes: { gate: number; p: THREE.Vector3 }[]) {
     this.model.root.scale.setScalar(1.35); // readable on a phone next to the cat
     ctx.scene.add(this.model.root);
@@ -965,7 +969,9 @@ export class Mouse {
     if (sameLevel && dc < 0.5 && this.state !== 'escape') onTouch(this);
     else if (sameLevel && dc < 2.5 && (this.state === 'roam' || this.state === 'pause')) {
       this.state = 'flee';
+      this.flees++;
       this.speed = 3.4;
+      this.maxSpeed = Math.max(this.maxSpeed, this.speed);
       this.queue = [this.away(cb.x, cb.z)];
     }
     if (this.state === 'pause') {
