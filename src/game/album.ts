@@ -55,6 +55,8 @@ export function buildBadges(): Badge[] {
     { id: 'ninja3', icon: '🥷', name: P('Ninja Malam', 'Night Ninja'), desc: P('Mengendap di belakang Pak Hansip pada 3 malam', 'Sneak up behind the night guard on 3 nights'), coins: 25, done: () => (ctx.save.ronda?.ninja || 0) >= 3, prog: () => [Math.min(3, ctx.save.ronda?.ninja || 0), 3] },
     { id: 'nasgor3', icon: '🍳', name: P('Pelanggan Setia', 'Regular Customer'), desc: P('Dapat telur dadar dari Pak Darto pada 3 malam', 'Get omelette from Darto on 3 nights'), coins: 20, done: () => (ctx.save.nasgor?.n || 0) >= 3, prog: () => [Math.min(3, ctx.save.nasgor?.n || 0), 3] },
     { id: 'karyo3', icon: '🎣', name: P('Juara Sungai', 'River Champ'), desc: P('Tunjukin ikan pesanan Pak Karyo pada 3 hari', "Show Karyo the fish he wished for on 3 days"), coins: 25, done: () => (ctx.save.karyo?.n || 0) >= 3, prog: () => [Math.min(3, ctx.save.karyo?.n || 0), 3] },
+    { id: 'anakKos', icon: '🛏️', name: P('Anak Kos', 'Boarding-House Kid'), desc: P('Tidur di kasur Kos Putri pada 3 hari berbeda', 'Nap on a Kos Putri bed on 3 different days'), coins: 20, done: () => (ctx.save.kosgudang?.napDays || 0) >= 3, prog: () => [Math.min(3, ctx.save.kosgudang?.napDays || 0), 3] },
+    { id: 'pemburuTikus', icon: '🐭', name: P('Pemburu Tikus', 'Mouse Hunter'), desc: P('Sentuh tikus gudang 5 kali', 'Touch the warehouse mouse 5 times'), coins: 20, done: () => (ctx.save.kosgudang?.mice || 0) >= 5, prog: () => [Math.min(5, ctx.save.kosgudang?.mice || 0), 5] },
     { id: 'firstMischief', icon: '😼', name: P('Mulai Nakal', 'First Mischief'), desc: P('Lakukan kenakalan pertama', 'Do your first mischief'), coins: 5, done: () => MISCHIEF.some((m) => done(m.id)) },
   );
   for (const a of AREAS()) {
