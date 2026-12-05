@@ -27,7 +27,8 @@
     "test:balloons": "node test/balloons.mjs",
     "test:courier": "node test/courier.mjs",
     "test:ronda": "node test/ronda.mjs",
-    "test:karyo": "node test/karyo.mjs"
+    "test:karyo": "node test/karyo.mjs",
+    "test:maspur-shop": "node test/maspur-shop.mjs"
   },
   "dependencies": {
     "@fontsource/baloo-2": "^5.3.0",
