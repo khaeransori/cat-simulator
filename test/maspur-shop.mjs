@@ -37,7 +37,10 @@ let near = await h.tp(co[0], co[1] + 0.05, co[2] + 0.3, Math.PI);
 await p.waitForFunction(() => window.__cat.interact.current?.id === 'maspur_beli', null, { timeout: 8000 }).catch(() => {});
 near = await h.ev(() => window.__cat.interact.current?.id);
 check('interactable "Beli" at the counter front', near === 'maspur_beli', near);
-await h.key('KeyE', 900);
+for (let i = 0; i < 3 && !(await h.ev(() => !!document.querySelector('.mp-panel'))); i++) {
+  await h.key('KeyE', 300);
+  await p.waitForSelector('.mp-panel', { timeout: 6000 }).catch(() => {});
+}
 const panel = await h.ev(() => ({ open: !!document.querySelector('.mp-panel'), tiles: document.querySelectorAll('[data-mp]').length, coins: document.querySelector('.mp-panel .coins-live')?.textContent }));
 check('Mas Pur panel opens with 6 menu tiles + coins', panel.open && panel.tiles === 6 && panel.coins === '5000', JSON.stringify(panel));
 await p.click('[data-mp="paket"]');
