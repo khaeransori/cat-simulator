@@ -30,10 +30,10 @@ const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
 const F1 = 0.3, F2 = 3.5, GF = 0.12;
 /** kos beds (mattress top) in the open rooms */
 export const BEDS: { id: string; room: string; p: THREE.Vector3 }[] = [
-  { id: 'k11', room: '11', p: V(105.03, F1 + 0.29, 29.8) },
-  { id: 'k13', room: '13', p: V(111.97, F1 + 0.29, 29.8) },
-  { id: 'k15', room: '15', p: V(107.83, F2 + 0.29, 29.8) },
-  { id: 'k16', room: '16', p: V(111.97, F2 + 0.29, 29.8) },
+  { id: 'k11', room: '11', p: V(105.03, F1 + 0.25, 29.8) },
+  { id: 'k13', room: '13', p: V(111.97, F1 + 0.25, 29.8) },
+  { id: 'k15', room: '15', p: V(107.83, F2 + 0.25, 29.8) },
+  { id: 'k16', room: '16', p: V(111.97, F2 + 0.25, 29.8) },
 ];
 /** room interiors + the spot just outside the door */
 export const ROOMS: Record<string, { x0: number; x1: number; z0: number; z1: number; y: number; out: THREE.Vector3 }> = {
@@ -140,6 +140,7 @@ export class KosGudang {
         { p: V(111.3, F1, 23.3) },
         { p: V(CHAIR.x, F1, CHAIR.z), act: 'sit', yaw: Math.PI, wait: 14 },
         { p: V(111.6, 0.1, 20.95), act: 'jemur', yaw: Math.PI, wait: 6 },
+        { p: V(111.5, F1, 23.3) },
         { p: V(107.0, F1, 23.3), act: 'phone', yaw: Math.PI, wait: 6 },
         { p: V(105.7, F1, 23.4) },
         { p: V(105.6, F1, 26.6), act: 'phone', yaw: 0.4, wait: 7, room: '11' },
@@ -181,6 +182,7 @@ export class KosGudang {
       joko,
       [
         { p: V(121.3, GF, 24.5), act: 'pick', yaw: -Math.PI / 2, wait: 2.5 },
+        { p: V(121.0, GF, 26.4) },
         { p: V(118.4, GF, 26.6) },
         { p: V(116.0, 0.06, 27.0) },
         { p: V(114.75, 0.06, 24.6) },
@@ -190,6 +192,7 @@ export class KosGudang {
         { p: V(114.75, 0.06, 24.6) },
         { p: V(116.0, 0.06, 27.0) },
         { p: V(118.4, GF, 26.6) },
+        { p: V(121.0, GF, 26.4) },
       ],
       [],
     );
@@ -293,8 +296,8 @@ export class KosGudang {
       }
       r.add(...parts);
       // the torn hole on the sack front + a flap hanging down
-      r.add(mbox(0.24, 0.12, 0.01, 0x6d5f45, 0, 0.2, 0.33));
-      const flap = mbox(0.24, 0.1, 0.01, 0xd8ccb0, 0, 0.12, 0.3);
+      r.add(mbox(0.24, 0.12, 0.01, 0x6d5f45, 0, 0.2, 0.645));
+      const flap = mbox(0.24, 0.1, 0.01, 0xd8ccb0, 0, 0.12, 0.6);
       flap.rotation.x = 0.8;
       r.add(flap);
       r.position.set(SACK_TEAR.x, SACK_TEAR.y, SACK_TEAR.z - 0.33);
