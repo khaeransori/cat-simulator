@@ -2061,3 +2061,40 @@ input[type='range'] {
     height: 80px;
   }
 }
+
+/* ---------- Mas Pur (game/maspur/shop.ts) ---------- */
+.mp-panel .tile {
+  position: relative;
+}
+.mp-panel .sw {
+  font-size: 34px;
+  line-height: 1.1;
+}
+.mp-panel .tile.locked {
+  opacity: 0.55;
+}
+.mp-cnt {
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  font-size: 12px;
+  font-weight: 800;
+  background: #ffc107;
+  color: #5d1a00;
+  border-radius: 999px;
+  padding: 0 6px;
+}
+.mp-msg {
+  min-height: 0;
+  text-align: center;
+  font-weight: 800;
+  color: #c62828;
+}
+.mp-msg:empty {
+  display: none;
+}
+.mp-ojek {
+  margin-left: auto;
+  margin-right: 8px;
+  white-space: nowrap;
+}

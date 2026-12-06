@@ -125,6 +125,8 @@ const T: Record<string, Pair> = {
   a_talk: { id: 'Ngobrol', en: 'Talk' },
   a_drop: { id: 'Taruh', en: 'Drop' },
   a_eat: { id: 'Makan', en: 'Eat' },
+  a_beliMenu: { id: 'Beli', en: 'Buy' },
+  a_beliSayap: { id: 'Beli sayap 50 🐟', en: 'Buy a wing 50 🐟' },
   a_give: { id: 'Kasih', en: 'Give' },
   a_sofa: { id: 'Pura-pura tidur', en: 'Fake sleep' },
   a_chase: { id: 'Kejar', en: 'Chase' },

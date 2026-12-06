@@ -408,6 +408,32 @@ export class CatModel {
         }
         break;
       }
+      case 'topiKoki': {
+        // Mas Pur chef hat: white band + puffy top
+        const w = lam(0xffffff), w2 = lam(0xf1f1f1);
+        h.add(B(0.32, 0.1, 0.28, w2, 0, 0.04, 0));
+        h.add(B(0.38, 0.16, 0.34, w, 0, 0.16, 0));
+        h.add(B(0.16, 0.08, 0.16, w, -0.09, 0.26, 0.05));
+        h.add(B(0.16, 0.08, 0.16, w, 0.09, 0.26, -0.04));
+        h.add(B(0.06, 0.04, 0.02, lam(0xd32f2f), 0.09, 0.05, 0.145));
+        break;
+      }
+      case 'bandanaAyam': {
+        // red bandana tied round the head, tiny drumstick print, knot at the back
+        const r = lam(0xd32f2f), br = lam(0xc77a24), bone = lam(0xf4ecd8);
+        h.add(B(0.42, 0.07, 0.05, r, 0, 0.01, 0.17));
+        h.add(B(0.05, 0.07, 0.36, r, 0.2, 0.01, 0));
+        h.add(B(0.05, 0.07, 0.36, r, -0.2, 0.01, 0));
+        h.add(B(0.3, 0.05, 0.3, r, 0, 0.05, 0));
+        h.add(B(0.08, 0.06, 0.05, r, 0, 0.02, -0.19));
+        h.add(B(0.05, 0.12, 0.03, r, 0.04, -0.06, -0.2));
+        h.add(B(0.05, 0.1, 0.03, r, -0.04, -0.05, -0.2));
+        for (const x of [-0.11, 0.09]) {
+          h.add(B(0.05, 0.035, 0.012, br, x, 0.015, 0.197));
+          h.add(B(0.03, 0.012, 0.012, bone, x + 0.04, 0.012, 0.197));
+        }
+        break;
+      }
       case 'topiNelayan': {
         // floppy bucket hat with a little fish badge
         const c = lam(0x7d9b4f);
@@ -538,6 +564,18 @@ export class CatModel {
         n.add(B(0.035, 0.05, 0.042, yel, 0.08, 0.27, 0.29));
         break;
       }
+      case 'celemek': {
+        // Mas Pur's red apron hanging on the chest: neck strap, bib, white pocket + drumstick
+        const r = lam(0xd32f2f), r2 = lam(0xb71c1c), w = lam(0xffffff);
+        n.add(B(0.3, 0.04, 0.03, r2, 0, 0.49, 0.27));
+        n.add(B(0.03, 0.04, 0.12, r2, 0.15, 0.49, 0.22));
+        n.add(B(0.03, 0.04, 0.12, r2, -0.15, 0.49, 0.22));
+        n.add(B(0.26, 0.26, 0.025, r, 0, 0.34, 0.295));
+        n.add(B(0.14, 0.06, 0.028, w, 0, 0.27, 0.296));
+        n.add(B(0.06, 0.035, 0.03, lam(0xc77a24), -0.01, 0.4, 0.297));
+        n.add(B(0.04, 0.015, 0.03, lam(0xf4ecd8), 0.035, 0.395, 0.297));
+        break;
+      }
       case 'mutiara': {
         const pearl = lam(0xfaf6ff);
         (pearl as any).emissive?.setHex?.(0x1a1a22);
@@ -606,6 +644,18 @@ export class CatModel {
         g.add(ball, B(0.04, 0.04, 0.04, red, 0, 0.62, 0), B(0.03, 0.05, 0.015, lam(0xffffff), -0.05, 0.81, 0.1));
         bk.add(g);
         this.balloon = g;
+        break;
+      }
+      case 'kostumAyam': {
+        // a big fried-chicken drumstick costume on the back: golden-brown crust + bone at the tail end
+        const cr = lam(0xc77a24), cr2 = lam(0xa85c18), cr3 = lam(0xe0a040), bone = lam(0xf4ecd8);
+        bk.add(B(0.34, 0.18, 0.42, cr, 0, 0.52, 0.02));
+        bk.add(B(0.28, 0.08, 0.34, cr3, 0, 0.68, 0.04));
+        for (const [x, y, z] of [[0.12, 0.66, 0.15], [-0.1, 0.7, -0.06], [0.05, 0.74, 0.08], [-0.13, 0.62, 0.17], [0.14, 0.62, -0.1]]) bk.add(B(0.08, 0.06, 0.08, cr2, x, y, z));
+        bk.add(B(0.2, 0.12, 0.12, cr, 0, 0.56, -0.24));
+        bk.add(B(0.07, 0.07, 0.18, bone, 0, 0.6, -0.36));
+        bk.add(B(0.07, 0.11, 0.07, bone, 0.03, 0.62, -0.46));
+        bk.add(B(0.07, 0.11, 0.07, bone, -0.03, 0.58, -0.46));
         break;
       }
       case 'jubah': {

@@ -78,6 +78,11 @@ export const ITEMS: Item[] = [
   { id: 'jubah', slot: 'back', name: P('Jubah pahlawan', 'Hero cape'), price: 0, quest: 'q6' },
   { id: 'kupu', slot: 'back', name: P('Sayap kupu-kupu', 'Butterfly wings'), price: 0, quest: 'special' },
   { id: 'balon', slot: 'back', name: P('Balon di punggung', 'Back balloon'), price: 0, quest: 'dodi' },
+  // Koleksi Mas Pur (bought with fish, see game/maspur/shop.ts)
+  { id: 'topiKoki', slot: 'head', name: P('Topi koki', 'Chef hat'), price: 800 },
+  { id: 'bandanaAyam', slot: 'head', name: P('Bandana ayam', 'Chicken bandana'), price: 500 },
+  { id: 'celemek', slot: 'neck', name: P('Celemek Mas Pur', "Mas Pur's apron"), price: 600 },
+  { id: 'kostumAyam', slot: 'back', name: P('Kostum ayam goreng', 'Fried chicken costume'), price: 2500 },
 ];
 
 export const key = (it: Item) => it.slot + ':' + it.id;
