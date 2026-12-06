@@ -252,7 +252,8 @@ export class MasPurShop {
 
     const I = ctx.interact;
     const co = R.pts.counterOut;
-    I.add({ id: 'maspur_beli', label: 'a_beliMenu', icon: '🍗', pos: V(co.x, co.y, co.z), r: 1.2, yTol: 0.8, priority: 0.3, enabled: () => !ctx.cat.carrying && !this.ride, act: () => this.open('menu') });
+    I.add({ id: 'maspur_beli', label: 'a_beliMenu', icon: '🍗', pos: V(co.x, co.y, co.z), r: 1.2, yTol: 0.8, priority: 0.3, // RESTO: Mas Pur must be at his post (not chasing); before the first chat his 'Ngobrol' (maspur_talk) wins
+      enabled: () => !ctx.cat.carrying && !this.ride && (ctx.resto?.masPurNear ? ctx.resto.masPurNear() : true), act: () => this.open('menu') });
     I.add({ id: 'maspur_antar', label: 'a_eat', icon: '🍗', pos: V(ANTAR_POS.x, ANTAR_POS.y, ANTAR_POS.z + 0.45), r: 0.95, yTol: 0.7, priority: 0.2, enabled: () => this.antarOnTeras && !ctx.cat.carrying, act: () => this.eatAntar() });
     const cartPos = new THREE.Vector3();
     I.add({
