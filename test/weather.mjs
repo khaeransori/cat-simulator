@@ -102,6 +102,8 @@ check('hujan: rain visible outdoors', s.rain && s.puddles, JSON.stringify({ rain
 // no random traffic here: exhaust puffs share the fx pool and a car could block the cat
 await h.ev(() => { const T = window.__cat.traffic; if (T) { for (const v of T.vehicles) v.dispose(); T.vehicles = []; T.spawnT = 999; } });
 await h.tp(-25, 0.0, 1.4, Math.PI / 2, 300);
+// let leftover particles (hearts, sparkles from earlier steps) die out first, so the count can only go up from the splash
+await h.page.waitForFunction(() => window.__cat.fx.parts.length === 0, null, { timeout: 30000 }).catch(() => {});
 const parts0 = await h.ev(() => window.__cat.fx.parts.length);
 await h.page.keyboard.down('KeyW');
 // game time, not wall time: on a busy server 700 ms wall can be only a few frames
