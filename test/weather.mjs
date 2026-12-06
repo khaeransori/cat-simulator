@@ -46,8 +46,9 @@ const state = () =>
       kidsVisible: c.kids.a.model.root.visible || c.kids.b.model.root.visible,
       ball: c.kids.ball.visible,
       pigeons: c.flocks[0].birds.some((b) => b.m.root.visible),
-      umbrellas: c.npcs.filter((n) => n.model.umbrella?.visible).length,
-      adults: c.npcs.length,
+      // the Mas Pur block (x > 78) manages its own: indoor staff/residents never, customers only outdoors
+      umbrellas: c.npcs.filter((n) => n.body.x < 78 && n.model.umbrella?.visible).length,
+      adults: c.npcs.filter((n) => n.body.x < 78).length,
       sitiActive: c.npcs.find((n) => n.name === 'siti').active,
       icon: document.getElementById('daySun').textContent,
       bg: '#' + c.scene.background.getHexString(),
