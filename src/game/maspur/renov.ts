@@ -138,7 +138,8 @@ export function buildRenov(n: number): RenovOut {
   // ======== 2) teras outdoor along Gang B ========
   if (n >= 2) {
     const Y = 0.15; // sidewalk top (z 51.4..53) and the restaurant terrace (z 50..51.4)
-    const T = [107.6, 116.0, 124.4].map((x) => ({ x, z: 52.15 }));
+    // tables clear of the front door path (customers x 115.5..116.5, the RESTO ojol 117.6..121.6)
+    const T = [107.0, 111.2, 125.0].map((x) => ({ x, z: 52.15 }));
     for (const t of T) {
       // umbrella pole through the table + big red-yellow canopy (8 wedges)
       b.push(t.x, Y, t.z);
@@ -163,7 +164,7 @@ export function buildRenov(n: number): RenovOut {
       }
     }
     // string lights: poles on the kerb + wires back to the facade
-    const P = [104.4, 112.0, 120.0, 127.7];
+    const P = [104.4, 109.1, 113.4, 123.2, 127.7];
     for (const x of P) {
       b.bx(0.07, 2.75, 0.07, x, Y, 52.85, 0x37474f, { wob: 0, col: 'nocam' });
       b.bx(0.16, 0.05, 0.16, x, Y, 52.85, 0x37474f, { wob: 0 });
