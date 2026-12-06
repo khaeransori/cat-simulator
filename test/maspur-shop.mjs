@@ -32,6 +32,8 @@ check('ctx.maspurShop exists', hasShop);
 
 // ---------- Beli menu at the counter ----------
 await setCoins(5000);
+// already met Mas Pur (RESTO's first-chat 'Ngobrol' takes the counter before that)
+await h.ev(() => { const c = window.__cat; c.save.maspur.met = true; c.resto?.customerCat?.(60); });
 const co = await h.ev(() => { const q = window.__cat.world.maspur.pts.counterOut; return [q.x, q.y, q.z]; });
 let near = await h.tp(co[0], co[1] + 0.05, co[2] + 0.3, Math.PI);
 await p.waitForFunction(() => window.__cat.interact.current?.id === 'maspur_beli', null, { timeout: 8000 }).catch(() => {});
