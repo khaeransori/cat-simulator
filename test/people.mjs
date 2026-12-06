@@ -12,7 +12,7 @@ const info = await h.ev(() => {
   return all.map((p) => ({ name: p.name, blocky: !!p.model.n, h: p.model.height, kid: p.model.kid, hasSkin: !!p.model.n?.skin }));
 });
 console.log(info.map((i) => `${i.name}:${i.h.toFixed(2)}`).join(' '));
-check('24 people built (incl. Mas Dodi, Mas Bayu, Pak Hansip, Pak Darto, Pak Karyo, Mas Pur + koki + 7 pelanggan + ojol)', info.length === 24 && ['dodi', 'bayu', 'hansip', 'darto', 'karyo', 'maspur', 'koki', 'mp_ojol'].every((n) => info.some((i) => i.name === n)), String(info.length));
+check('27 people built (incl. Mas Dodi, Mas Bayu, Pak Hansip, Pak Darto, Pak Karyo, Mas Pur + koki + 7 pelanggan + ojol, Mbak Ayu, Mbak Dewi, Mas Joko)', info.length === 27 && ['dodi', 'bayu', 'hansip', 'darto', 'karyo', 'maspur', 'koki', 'mp_ojol', 'ayu', 'dewi', 'joko'].every((n) => info.some((i) => i.name === n)), String(info.length));
 check('every person uses the Blocky rig', info.every((i) => i.blocky && i.hasSkin));
 check('adults ~1.7 m, kids ~1.37 m', info.every((i) => Math.abs(i.h - (i.kid ? 1.365 : 1.693)) < 0.01));
 

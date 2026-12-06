@@ -282,6 +282,9 @@ const T: Record<string, Pair> = {
   a_kick: { id: 'Tendang', en: 'Paw' },
   a_hide: { id: 'Ngumpet', en: 'Hide' },
   a_watch: { id: 'Lihat', en: 'Watch' },
+  a_strum: { id: 'Genjreng', en: 'Strum' },
+  a_hug: { id: 'Peluk', en: 'Hug' },
+  a_sit: { id: 'Duduk', en: 'Sit' },
 
   // Areas
   ar_rumah: { id: 'Rumah', en: 'Home' },
