@@ -71,13 +71,22 @@ await h.shot('maspur-resto-4-kitchen');
 // ---------- the counter is reachable: the cat jumps from the floor onto the kerupuk tin, then the counter top ----------
 await h.ev(() => window.__cat.resto.customerCat(60));
 await h.tp(118.65, F, 41.4, Math.PI);
-await h.page.keyboard.down('KeyW');
+// counter z 39.4..40.4 (top 1.06), tin in front z 40.46..40.82 (top 0.66). Walk at half speed, jump twice;
+// game-time waits (the wall-clock rate varies a lot under load), and let go of W once on the counter top
+// so the cat doesn't walk off the back into the kitchen.
+await h.ev(() => { const c = window.__cat; c.camRig.yaw = Math.PI; });
 let top = 0;
-for (let i = 0; i < 2; i++) {
+for (let i = 0; i < 3; i++) {
+  await p.waitForFunction(() => window.__cat.cat.body.onGround, null, { timeout: 20000 }).catch(() => {});
+  if (await h.ev(() => window.__cat.cat.body.y > 1.0)) break;
+  await h.page.keyboard.down('KeyW');
   await h.page.keyboard.press('Space');
-  for (let k = 0; k < 8; k++) { await h.wait(120); top = Math.max(top, await h.ev(() => window.__cat.cat.body.y)); }
+  const t0 = await h.ev(() => window.__cat.time);
+  await p.waitForFunction((t0) => window.__cat.cat.body.y > 1.0 || window.__cat.time - t0 > 0.45, t0, { timeout: 30000, polling: 'raf' }).catch(() => {});
+  await h.page.keyboard.up('KeyW');
+  top = Math.max(top, await h.ev(() => window.__cat.cat.body.y));
 }
-await h.page.keyboard.up('KeyW');
+await p.waitForFunction(() => window.__cat.cat.body.onGround, null, { timeout: 20000 }).catch(() => {});
 const onTop = await h.ev(() => { const b = window.__cat.cat.body; return { y: b.y, z: b.z }; });
 check('jump: floor → tin → counter top (1.06)', Math.abs(onTop.y - 1.06) < 0.05, JSON.stringify(onTop));
 
