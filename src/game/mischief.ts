@@ -32,6 +32,9 @@ export const MISCHIEF: MDef[] = [
   { id: 'merpati_taman', area: 'taman', icon: '🕊️', name: P('Kagetin merpati', 'Spook the pigeons'), noise: 6 },
   { id: 'bola', area: 'taman', icon: '⚽', name: P('Curi bola anak-anak', "Steal the kids' ball"), noise: 0 },
   // Mas Dodi's balloon bunch (game/balloons.ts); he is not out at night, so quests never ask for it
+  // Pak Slamet's garden (game/kebun.ts): the hose by the tap and his leaf pile, always there
+  { id: 'selang', area: 'taman', icon: '💦', name: P('Gigit selang air Pak Slamet', "Bite Slamet's garden hose"), noise: 7 },
+  { id: 'daun', area: 'taman', icon: '🍂', name: P('Lompat ke tumpukan daun', 'Jump into the leaf pile'), noise: 4 },
   { id: 'balon_pecah', area: 'taman', icon: '🎈', name: P('Pecahin balon Mas Dodi', "Pop Dodi's balloon"), noise: 8, rare: true },
   { id: 'anjing', area: 'jalan', icon: '🐕', name: P('Bikin Bleki menggonggong', 'Make Bleki bark'), noise: 0 },
   { id: 'koran', area: 'jalan', icon: '📰', name: P('Sobek koran Bu Siti', "Shred Mrs. Siti's paper"), noise: 4 },

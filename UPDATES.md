@@ -1,5 +1,14 @@
 # Update mingguan Cat Simulator
 
+## Minggu 2026-12-12: Kebun Taman Pak Slamet 🌼🦗
+
+- **NPC baru: Pak Slamet, tukang kebun taman** (siang saja). Bapak beruban, topi hijau, kaos hijau lengan panjang, celana panjang cokelat, sepatu bot karet, handuk kecil di leher, bawa sapu lidi dan gembor (penyiram) seng. Rutenya keliling taman bunga: menyiram bunga (air menetes dari gembor), isi air di keran taman, lalu menyapu tumpukan daun di dekat gerobak dorong (angkong). Hujan: pakai payung hijau dan tidak menyiram ("hari ini disiram hujan"). Malam: pulang.
+- **Misi harian "Usir Belalang":** ngobrol dengan Pak Slamet, dia minta tolong usir 3 belalang hijau yang menggigiti bunganya. Belalangnya lompat-lompat di rumput sekitar taman bunga; dekati lalu tekan **Kejar**, belalangnya terbang kabur. Setelah 3, kembali ke Pak Slamet dan tekan **Lapor**. Pertama kali dapat **Kalung melati** 🌼 (slot Leher) + 15 koin; berikutnya +5 koin.
+- **2 kenakalan baru (Taman):** **Gigit selang air Pak Slamet** (air muncrat ke atas, kucing kaget lompat mundur, brrr!) dan **Lompat ke tumpukan daun** (daun beterbangan ke mana-mana). Kalau Pak Slamet dekat, dia kaget lalu mengusir (tidak menyakiti). Tumpukan daun yang berantakan disapu lagi olehnya.
+- Pak Slamet juga heran kalau taman bunganya habis digali kucing.
+- **Stiker baru: Penjaga Kebun** (usir belalang untuk Pak Slamet pada 3 hari, +20 koin).
+- Cara menemukan: masuk Taman Kompleks lewat gerbang, belok kanan ke taman bunga (kotak tanah penuh bunga). Keran dan selang hijau ada di pojok kanan dekat pagar tanaman, tumpukan daun dan angkong hijau di dekat pagar kanan.
+
 ## Minggu 2026-12-05: Mancing di Sungai bareng Pak Karyo 🎣🏞️
 
 - **Tempat mancing baru: Sungai.** Dermaga kayu kecil di tepi sungai (dekat jembatan bambu) sekarang bisa dipakai mancing; ada papan 🎣 di sebelahnya.

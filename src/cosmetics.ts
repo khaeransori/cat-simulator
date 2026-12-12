@@ -9,7 +9,7 @@ export interface Item {
   slot: Slot;
   name: Pair;
   price: number; // 0 = free
-  quest?: string; // unlocked by this Lisa quest id, or 'special' (⭐ challenge) / 'streak' (7-day 🔥 streak) / 'dodi' (Mas Dodi's balloon) / 'hansip' (Pak Hansip's torch) / 'karyo' (Pak Karyo's river fish)
+  quest?: string; // unlocked by this Lisa quest id, or 'special' (⭐ challenge) / 'streak' (7-day 🔥 streak) / 'dodi' (Mas Dodi's balloon) / 'hansip' (Pak Hansip's torch) / 'karyo' (Pak Karyo's river fish) / 'slamet' (Pak Slamet's grasshoppers)
   album?: string; // unlocked by this album badge id
   color?: number;
   color2?: number;
@@ -70,6 +70,7 @@ export const ITEMS: Item[] = [
   { id: 'dasi', slot: 'neck', name: P('Dasi kupu-kupu', 'Bow tie'), price: 25 },
   { id: 'pelangi', slot: 'neck', name: P('Syal pelangi', 'Rainbow scarf'), price: 0, quest: 'special' },
   { id: 'syalApi', slot: 'neck', name: P('Syal api', 'Flame scarf'), price: 0, quest: 'streak' },
+  { id: 'melati', slot: 'neck', name: P('Kalung melati', 'Jasmine garland'), price: 0, quest: 'slamet' },
   { id: 'mutiara', slot: 'neck', name: P('Kalung mutiara', 'Pearl necklace'), price: 0, album: 'allRare' },
   // Back
   { id: 'none', slot: 'back', name: P('Kosong', 'Nothing'), price: 0 },

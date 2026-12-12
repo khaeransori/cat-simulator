@@ -156,6 +156,14 @@ const T: Record<string, Pair> = {
   karyoLock: { id: 'Hadiah dari Pak Karyo', en: "Karyo's reward" },
   karyoWant: { id: 'Pak Karyo pengen lihat {fish}. Mancing di Sungai!', en: 'Karyo wants to see {fish}. Fish at the river!' },
   karyoShow: { id: 'Dapat {fish}! Tunjukin ke Pak Karyo', en: 'Got {fish}! Show it to Karyo' },
+  // Kebun Taman (Pak Slamet)
+  a_report: { id: 'Lapor', en: 'Report' },
+  a_bite: { id: 'Gigit', en: 'Bite' },
+  a_jumpIn: { id: 'Lompat masuk', en: 'Jump in' },
+  melatiItem: { id: 'Kalung melati', en: 'Jasmine garland' },
+  slametLock: { id: 'Hadiah dari Pak Slamet', en: "Slamet's reward" },
+  bugTask: { id: 'Usir belalang di taman bunga ({n}/{m})', en: 'Shoo the grasshoppers by the flower bed ({n}/{m})' },
+  bugDone: { id: 'Belalangnya sudah pergi! Lapor ke Pak Slamet', en: 'The grasshoppers are gone! Tell Slamet' },
 
   // Sofa confirm
   sofaConfirm: { id: 'Pura-pura tidur sekarang? Hari ini akan selesai.', en: 'Fake-sleep now? The day will end.' },

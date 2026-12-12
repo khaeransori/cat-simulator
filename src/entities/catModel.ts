@@ -576,6 +576,18 @@ export class CatModel {
         n.add(B(0.04, 0.015, 0.03, lam(0xf4ecd8), 0.035, 0.395, 0.297));
         break;
       }
+      case 'melati': {
+        // jasmine garland (Pak Slamet's reward): white buds on a green string, a little pink rose at the front
+        const w = lam(0xfffdf4), y = lam(0xfff3b0), gr = lam(0x7cb342);
+        for (let i = 0; i < 9; i++) {
+          const a = -1.35 + (i / 8) * 2.7;
+          n.add(B(0.05, 0.05, 0.05, i % 3 === 1 ? y : w, Math.sin(a) * 0.17, 0.47 - Math.cos(a) * 0.035, 0.21 + Math.cos(a) * 0.08));
+        }
+        n.add(B(0.3, 0.015, 0.02, gr, 0, 0.47, 0.25));
+        n.add(B(0.07, 0.06, 0.04, lam(0xf06292), 0, 0.41, 0.3));
+        n.add(B(0.04, 0.03, 0.041, lam(0x43a047), 0.04, 0.39, 0.3));
+        break;
+      }
       case 'mutiara': {
         const pearl = lam(0xfaf6ff);
         (pearl as any).emissive?.setHex?.(0x1a1a22);

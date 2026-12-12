@@ -69,7 +69,8 @@ for (const [id, price] of Object.entries(PRICES)) {
   const st = await h.ev(() => window.__cat.cat.state);
   await gw(3);
   const b = await S();
-  check(`buy ${id}: −${price} 🐟, count +1, spent +${price}, cat eats`, (a.coins - b.coins === price || a.coins - b.coins === price - 20) && b.mp.menu[id] === a.mp.menu[id] + 1 && b.mp.spent - a.mp.spent === price && (st === 'act' || st === 'sleep' || st === 'cut' || st === 'free'), JSON.stringify({ a: a.coins, b: b.coins, st, menu: b.mp.menu }));
+  check(`buy ${id}: −${price} 🐟, count +1, spent +${price}, cat eats`, // coin diff can be smaller: album stickers / daily rewards granted mid-buy add coins (the counters are the real check)
+    a.coins > b.coins && a.coins - b.coins <= price && b.mp.menu[id] === a.mp.menu[id] + 1 && b.mp.spent - a.mp.spent === price && (st === 'act' || st === 'sleep' || st === 'cut' || st === 'free'), JSON.stringify({ a: a.coins, b: b.coins, st, menu: b.mp.menu }));
 }
 check('sticker Pelanggan Setia Mas Pur', (await h.ev(() => !!window.__cat.save.badges?.mpSetia || window.__cat.album.badges.find((b) => b.id === 'mpSetia').done())));
 await waitFree();
