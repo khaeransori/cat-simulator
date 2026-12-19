@@ -1,5 +1,15 @@
 # Update mingguan Cat Simulator
 
+## Minggu 2026-12-19: Senam Pagi di Taman 🤸🎵
+
+- **Event harian baru: Senam Pagi.** Tiap hari cerah, di paruh pertama hari, ada kelas senam di rumput Taman Kompleks (antara kolam dan perosotan): spanduk oranye SENAM PAGI, salon musik yang memutar lagu senam (not ♪ beterbangan), 4 matras warna-warni, dan bola senam biru. Kalau hujan atau malam, tidak ada senam.
+- **3 NPC baru:** **Bu Ratna**, guru senam (kaos pink lengan panjang, celana training, sepatu putih, peluit), **Bu Wati** (bergo ungu, tunik lengan panjang, celana panjang), dan **Pak Harto** (kakek berkumis, topi putih, kaos putih, celana training biru, handuk di leher). Mereka senam bareng mengikuti musik dengan 4 gerakan berulang: tangan ke atas, rentang tangan, goyang pinggang, lompat kecil. Bu Wati sedikit lebih pelan, hehe. Setelah lewat tengah hari Bu Ratna meniup peluit, "Senam selesai! Sampai besok!", lalu ketiganya jalan pulang lewat gerbang taman dan perlengkapannya ikut dibereskan.
+- **Ikut senam:** ngobrol dengan Bu Ratna (boleh dilewati), lalu berdiri di **matras kuning** (ada gambar tapak kaki) dan tekan **Senam** 3 kali: angkat tangan, lompat, putar. Bu Ratna memuji: pertama kali dapat **Ikat kepala senam** 🤸 (topi, merah-putih) + 15 koin, berikutnya +5 koin.
+- **2 kenakalan baru (Taman, hanya saat senam):** **Cabut kabel salon senam** (musiknya mati, Bu Ratna kaget lalu mengusir; nanti kabelnya disambung lagi) dan **Dorong bola senam** (bolanya menggelinding, Pak Harto kaget lalu mengambilnya lagi).
+- **Stiker baru: Kucing Sehat** (ikut senam sampai selesai pada 3 hari, +20 koin).
+- Di 🗺️ peta ada tanda 🤸 Senam Pagi selama kelasnya berlangsung.
+- Cara menemukan: masuk Taman Kompleks lewat gerbang, ikuti jalan setapak lurus sampai dekat batu Lisa dan kolam; kelas senam ada di rumput antara jalan setapak itu dan perosotan biru. Datang pagi-pagi (sebelum matahari lewat tengah), karena siang mereka sudah pulang.
+
 ## Minggu 2026-12-12: Kebun Taman Pak Slamet 🌼🦗
 
 - **NPC baru: Pak Slamet, tukang kebun taman** (siang saja). Bapak beruban, topi hijau, kaos hijau lengan panjang, celana panjang cokelat, sepatu bot karet, handuk kecil di leher, bawa sapu lidi dan gembor (penyiram) seng. Rutenya keliling taman bunga: menyiram bunga (air menetes dari gembor), isi air di keran taman, lalu menyapu tumpukan daun di dekat gerobak dorong (angkong). Hujan: pakai payung hijau dan tidak menyiram ("hari ini disiram hujan"). Malam: pulang.

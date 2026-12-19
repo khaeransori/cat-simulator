@@ -92,6 +92,7 @@ export class Day {
     ctx.nasgor?.reset();
     ctx.karyo?.reset();
     ctx.kebun?.reset();
+    ctx.senam?.reset();
     ctx.resto?.reset();
     ctx.kosgudang?.reset();
     ctx.maspurShop?.reset();

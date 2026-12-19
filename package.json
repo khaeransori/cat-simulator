@@ -29,6 +29,7 @@
     "test:ronda": "node test/ronda.mjs",
     "test:karyo": "node test/karyo.mjs",
     "test:kebun": "node test/kebun.mjs",
+    "test:senam": "node test/senam.mjs",
     "test:maspur-resto": "node test/maspur-resto.mjs",
     "test:maspur-kosgudang": "node test/maspur-kosgudang.mjs",
     "test:maspur-shop": "node test/maspur-shop.mjs"

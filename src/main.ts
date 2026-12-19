@@ -35,6 +35,7 @@ import { Ronda } from './game/ronda';
 import { NasiGoreng } from './game/nasgor';
 import { Karyo } from './game/karyo';
 import { Kebun } from './game/kebun';
+import { Senam } from './game/senam';
 import { Resto } from './game/maspur/resto';
 import { KosGudang } from './game/maspur/kosgudang';
 import { MasPurShop } from './game/maspur/shop';
@@ -133,6 +134,8 @@ function boot() {
   ctx.karyo = new Karyo();
   // Pak Slamet the park gardener (daytime): chores, grasshopper task, hose + leaf-pile mischief
   ctx.kebun = new Kebun();
+  // Senam Pagi (dry mornings in the park): Bu Ratna + Bu Wati + Pak Harto; add themselves to ctx.npcs
+  ctx.senam = new Senam();
   // Ayam Goreng Mas Pur (across the main road): restaurant people + mischief, Kos Putri + Gudang, the fish economy
   ctx.resto = new Resto();
   ctx.kosgudang = new KosGudang();
@@ -347,6 +350,7 @@ function boot() {
       ctx.nasgor.update(gdt);
       ctx.karyo.update(gdt);
       ctx.kebun.update(gdt);
+      ctx.senam.update(gdt);
       ctx.resto.update(gdt);
       ctx.kosgudang.update(gdt);
       ctx.maspurShop.update(gdt);

@@ -35,6 +35,9 @@ export const MISCHIEF: MDef[] = [
   // Pak Slamet's garden (game/kebun.ts): the hose by the tap and his leaf pile, always there
   { id: 'selang', area: 'taman', icon: '💦', name: P('Gigit selang air Pak Slamet', "Bite Slamet's garden hose"), noise: 7 },
   { id: 'daun', area: 'taman', icon: '🍂', name: P('Lompat ke tumpukan daun', 'Jump into the leaf pile'), noise: 4 },
+  // Senam Pagi (game/senam.ts): only during the morning class on dry days => not for quests
+  { id: 'salon', area: 'taman', icon: '🔌', name: P('Cabut kabel salon senam', 'Unplug the exercise speaker'), noise: 5, rare: true },
+  { id: 'bola_senam', area: 'taman', icon: '🔵', name: P('Dorong bola senam', 'Push the gym ball'), noise: 4, rare: true },
   { id: 'balon_pecah', area: 'taman', icon: '🎈', name: P('Pecahin balon Mas Dodi', "Pop Dodi's balloon"), noise: 8, rare: true },
   { id: 'anjing', area: 'jalan', icon: '🐕', name: P('Bikin Bleki menggonggong', 'Make Bleki bark'), noise: 0 },
   { id: 'koran', area: 'jalan', icon: '📰', name: P('Sobek koran Bu Siti', "Shred Mrs. Siti's paper"), noise: 4 },

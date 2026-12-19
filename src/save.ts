@@ -69,6 +69,8 @@ export interface SaveData {
   karyo: { met: boolean; got: boolean; n: number };
   /** Pak Slamet the park gardener: met, got the jasmine garland, days the grasshoppers were shooed (sticker at 3) */
   kebun: { met: boolean; got: boolean; n: number };
+  /** Senam Pagi (Bu Ratna): met, got the headband, days the cat did the whole workout (sticker at 3) */
+  senam: { met: boolean; got: boolean; n: number };
   /** Ayam Goreng Mas Pur (game/maspur/*): met Mas Pur, menu items eaten (counts), renovation level 0..4,
    *  home deliveries, treats bought for customers, Ojek Kucing rides, chicken stolen, times shooed out */
   maspur: { met: boolean; menu: { sayap: number; paha: number; dada: number; paket: number }; renov: number; antar: number; traktir: number; ojek: number; stolen: number; shooed: number; stolenDays: number; lastStealDay: number; spent: number };
@@ -121,6 +123,7 @@ export function defaultSave(): SaveData {
     nasgor: { met: false, n: 0 },
     karyo: { met: false, got: false, n: 0 },
     kebun: { met: false, got: false, n: 0 },
+    senam: { met: false, got: false, n: 0 },
     maspur: { met: false, menu: { sayap: 0, paha: 0, dada: 0, paket: 0 }, renov: 0, antar: 0, traktir: 0, ojek: 0, stolen: 0, shooed: 0, stolenDays: 0, lastStealDay: 0, spent: 0 },
     kosgudang: { mice: 0, nap: 0, gitar: 0, napDays: 0, lastNapDay: 0 },
   };

@@ -329,6 +329,22 @@ export class CatModel {
         h.add(B(0.09, 0.07, 0.02, new THREE.MeshBasicMaterial({ color: 0xfff6c8 }), 0, 0.04, 0.25));
         break;
       }
+      case 'ikatKepala': {
+        // red-and-white sweatband round the head with a little knot + tails at the back (Bu Ratna's reward)
+        const r = lam(0xe53935), w = lam(0xffffff);
+        h.add(B(0.44, 0.06, 0.05, r, 0, 0.0, 0.17));
+        h.add(B(0.44, 0.025, 0.052, w, 0, 0.0, 0.172));
+        h.add(B(0.05, 0.06, 0.36, r, 0.2, 0.0, 0));
+        h.add(B(0.05, 0.06, 0.36, r, -0.2, 0.0, 0));
+        h.add(B(0.44, 0.06, 0.05, r, 0, 0.0, -0.17));
+        h.add(B(0.08, 0.07, 0.05, r, 0, 0.0, -0.2));
+        const t1 = B(0.05, 0.16, 0.025, r, 0.04, -0.08, -0.22);
+        t1.rotation.z = 0.3;
+        const t2 = B(0.05, 0.14, 0.025, r, -0.04, -0.07, -0.22);
+        t2.rotation.z = -0.3;
+        h.add(t1, t2);
+        break;
+      }
       case 'caping': {
         // little conical bamboo hat (Pak Karyo's reward) with a dark band and a knob on top
         const c = new THREE.Mesh(new THREE.ConeGeometry(0.3, 0.16, 10), lam(0xd9b779));

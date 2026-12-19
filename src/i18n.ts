@@ -163,6 +163,13 @@ const T: Record<string, Pair> = {
   melatiItem: { id: 'Kalung melati', en: 'Jasmine garland' },
   slametLock: { id: 'Hadiah dari Pak Slamet', en: "Slamet's reward" },
   bugTask: { id: 'Usir belalang di taman bunga ({n}/{m})', en: 'Shoo the grasshoppers by the flower bed ({n}/{m})' },
+  // Senam Pagi (Bu Ratna)
+  a_senam: { id: 'Senam', en: 'Exercise' },
+  a_unplug: { id: 'Cabut kabel', en: 'Unplug' },
+  ikatItem: { id: 'Ikat kepala senam', en: 'Exercise headband' },
+  ratnaLock: { id: 'Hadiah dari Bu Ratna', en: "Ratna's reward" },
+  senamTask: { id: 'Senam di matras kuning ({n}/{m})', en: 'Exercise on the yellow mat ({n}/{m})' },
+  ar_senam: { id: 'Senam Pagi', en: 'Morning Exercise' },
   bugDone: { id: 'Belalangnya sudah pergi! Lapor ke Pak Slamet', en: 'The grasshoppers are gone! Tell Slamet' },
 
   // Sofa confirm

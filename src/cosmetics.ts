@@ -9,7 +9,7 @@ export interface Item {
   slot: Slot;
   name: Pair;
   price: number; // 0 = free
-  quest?: string; // unlocked by this Lisa quest id, or 'special' (⭐ challenge) / 'streak' (7-day 🔥 streak) / 'dodi' (Mas Dodi's balloon) / 'hansip' (Pak Hansip's torch) / 'karyo' (Pak Karyo's river fish) / 'slamet' (Pak Slamet's grasshoppers)
+  quest?: string; // unlocked by this Lisa quest id, or 'special' (⭐ challenge) / 'streak' (7-day 🔥 streak) / 'dodi' (Mas Dodi's balloon) / 'hansip' (Pak Hansip's torch) / 'karyo' (Pak Karyo's river fish) / 'slamet' (Pak Slamet's grasshoppers) / 'ratna' (Bu Ratna's morning exercise)
   album?: string; // unlocked by this album badge id
   color?: number;
   color2?: number;
@@ -55,6 +55,7 @@ export const ITEMS: Item[] = [
   { id: 'topiKardus', slot: 'head', name: P('Topi kardus', 'Box hat'), price: 0, album: 'kardus3' },
   { id: 'senterKepala', slot: 'head', name: P('Senter kepala', 'Head lamp'), price: 0, quest: 'hansip' },
   { id: 'caping', slot: 'head', name: P('Caping', 'Straw hat'), price: 0, quest: 'karyo' },
+  { id: 'ikatKepala', slot: 'head', name: P('Ikat kepala senam', 'Exercise headband'), price: 0, quest: 'ratna' },
   // Face
   { id: 'none', slot: 'face', name: P('Tanpa kacamata', 'No glasses'), price: 0 },
   { id: 'bulat', slot: 'face', name: P('Kacamata kotak', 'Square glasses'), price: 20 },
